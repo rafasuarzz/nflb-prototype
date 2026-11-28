@@ -28,5 +28,7 @@ contactos:
     nombre: "Servicios Sociales del Ayuntamiento de Telde"
     telefono: "828 013 615"
     cuando: "Para contarles hoy mismo lo que pasa (cita también en citaserviciossociales@telde.es)"
-    fuente: "https://www.telde.es/ayuntamiento/contactar/listado-de-telefonos/servicios-sociales/"   # descargada el 2026-11-28; PENDIENTE de verificar por Rafa
-    verificado: false
+    nombre_en: "Telde City Council Social Services (Servicios Sociales)"
+    cuando_en: "To tell them today what is happening (appointments also at citaserviciossociales@telde.es)"
+    fuente: "https://www.telde.es/ayuntamiento/contactar/listado-de-telefonos/servicios-sociales/"   # descargada el 2026-11-28; verificado por Rafa el 2026-11-28
+    verificado: true

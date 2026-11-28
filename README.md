@@ -171,7 +171,7 @@ Pendientes conocidos:
 - Fiestas locales de Telde y la insular de Gran Canaria (vacías).
 - Verificación de los festivos nacionales y autonómicos.
 - Verificación del 016, el 024 y el teléfono de Servicios Sociales de Telde (828 013 615,
-  ya rellenado desde telde.es en `data/contactos.yaml`; falta poner `verificado: true`).
+  verificado el 2026-11-28 a partir de telde.es; sale en el bloque de urgencias).
 
 ## 5. Limitaciones de privacidad del prototipo
 

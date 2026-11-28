@@ -67,7 +67,9 @@ def urgent_block() -> str:
             lines.append(t(f"📞 *112* — {c['nombre']}. {c['cuando']}.",
                            "📞 *112* — Emergencies. If there is danger right now."))  # fmt: skip
         else:
-            lines.append(f"📞 *{c['telefono']}* — {c['nombre']}. {c['cuando']}.")
+            nombre = t(c["nombre"], c.get("nombre_en") or c["nombre"])
+            cuando = t(c["cuando"], c.get("cuando_en") or c["cuando"])
+            lines.append(f"📞 *{c['telefono']}* — {nombre}. {cuando}.")
     if not any(c["telefono"] == "112" for c in verified_contacts()):
         lines.append(t("📞 *112* — Emergencias. Si hay peligro ahora mismo.",
                        "📞 *112* — Emergencies. If there is danger right now."))  # fmt: skip
