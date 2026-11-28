@@ -53,8 +53,8 @@ La evaluación de `eval/report.md` se hizo en español.
 **Pruebas y evaluación**
 
 ```powershell
-uv run pytest -m "not integration"        # 103 pruebas unitarias, sin red
-uv run pytest                             # + integración (E5 real y cadena de voz): 105 en total
+uv run pytest -m "not integration"        # 104 pruebas unitarias, sin red
+uv run pytest                             # + integración (E5 real y cadena de voz): 106 en total
 uv run python -m eval.run                 # evaluación completa → eval/report.md (~5 min, usa la API)
 uv run python -m eval.wer                 # WER sobre las notas de voz de eval/audio/
 uv run ruff check src tests eval scripts

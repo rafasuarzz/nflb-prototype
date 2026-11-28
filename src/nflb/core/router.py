@@ -33,9 +33,8 @@ def route(llm: LLMProvider, text: str, history: list[dict] | None = None) -> Rou
     if history:
         last = [h for h in history[-4:] if h["role"] == "user"]
         if last:
-            ctx = "Mensajes anteriores de la persona:\n" + "\n".join(
-                f"- {h['content'][:300]}" for h in last
-            )
+            ctx = ("Mensajes anteriores de la persona (solo como contexto; NO se clasifican):\n"
+                   + "\n".join(f"- {h['content'][:300]}" for h in last))  # fmt: skip
     prompt = f"{ctx}\n\nMensaje a clasificar:\n<mensaje>\n{text}\n</mensaje>".strip()
     try:
         out = llm.structured(

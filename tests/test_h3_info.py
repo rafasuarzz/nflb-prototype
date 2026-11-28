@@ -213,3 +213,20 @@ def test_section_key_is_ascii_for_unknown_ordinals():
     from nflb.rag.chunker import section_key
 
     assert section_key("Disposición adicional duodécima. Transición") == "daduodecima"
+
+
+def test_router_classifies_only_current_message_after_an_emergency():
+    """Regresión 2026-11-28: tras una urgencia, todo lo siguiente salía urgente."""
+    from nflb.core import router
+    from nflb.core.prompts import ROUTER_SYSTEM
+    from tests.fakes import FakeLLM
+
+    llm = FakeLLM({"_RouterOut": [{"intencion": "informativa", "consulta_busqueda": "ayudas"}]})
+    hist = [{"role": "user", "content": "Esta noche dormimos en la calle"},
+            {"role": "assistant", "content": "(bloque de urgencias)"}]  # fmt: skip
+    r = router.route(llm, "Quiero saber qué ayudas me recomiendas", hist)
+    assert r.intencion == "informativa"
+    prompt = llm.calls[0][1][0]["content"]
+    assert "NO se clasifican" in prompt
+    assert prompt.rstrip().endswith("<mensaje>\nQuiero saber qué ayudas me recomiendas\n</mensaje>")
+    assert "Clasifica SOLO el mensaje" in ROUTER_SYSTEM
