@@ -80,7 +80,7 @@ def test_informative_answer_is_cited_rendered_and_closed():
     r = a.respond("Me quedé sin trabajo, ¿qué ayudas hay?")
     assert r.status == "ok" and r.citations == ["ord-telde-art9"]
     assert "[ord-telde-art9]" not in r.text
-    assert "📄 Fuente: Ordenanza de Telde, Artículo 9. Requisitos generales" in r.text
+    assert "📄 Fuente: Ordenanza de Telde (Artículo 9. Requisitos generales)" in r.text
     assert r.text.endswith(texts.CIERRE)
 
 

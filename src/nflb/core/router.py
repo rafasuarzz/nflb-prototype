@@ -19,11 +19,17 @@ class Route(BaseModel):
         default="", description="Consulta breve para buscar en la normativa (si es informativa)"
     )
     por_reglas: bool = False
+    busca_ayudas: bool = False  # cuenta su situación o pregunta qué ayudas hay / le convienen
 
 
 class _RouterOut(BaseModel):
     intencion: Intent
     consulta_busqueda: str
+    busca_ayudas: bool = Field(
+        default=False,
+        description="true si la persona cuenta su situación o pregunta qué ayudas hay o le "
+        "recomiendas (no si pregunta un dato concreto de una ayuda o de un papel)",
+    )
 
 
 def route(llm: LLMProvider, text: str, history: list[dict] | None = None) -> Route:
@@ -44,4 +50,5 @@ def route(llm: LLMProvider, text: str, history: list[dict] | None = None) -> Rou
         # Si el clasificador falla, tratamos el mensaje como consulta informativa: el paso
         # informativo sigue anclado a fuentes y, sin contexto suficiente, se abstiene.
         return Route(intencion="informativa", consulta_busqueda=text)
-    return Route(intencion=out.intencion, consulta_busqueda=out.consulta_busqueda or text)
+    return Route(intencion=out.intencion, consulta_busqueda=out.consulta_busqueda or text,
+                 busca_ayudas=out.intencion == "informativa" and out.busca_ayudas)  # fmt: skip

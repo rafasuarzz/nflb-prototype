@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pydantic import BaseModel, Field
 
 from nflb.core import guardrails
-from nflb.core.prompts import INFO_CORRECTION, INFO_SYSTEM
+from nflb.core.prompts import INFO_CORRECTION, INFO_OVERVIEW, INFO_SYSTEM
 from nflb.core.safety import SAFE_GENERIC
 from nflb.core.texts import NO_SE
 from nflb.i18n import is_en, llm_language_rule, t
@@ -57,9 +57,20 @@ def render(out: InfoOut, items: list[Retrieved]) -> tuple[str, list[str]]:
     by_id = {it.id: it for it in items}
     ids = [i for i in dict.fromkeys(guardrails.cited_ids(out.respuesta) + out.citas) if i in by_id]
     body = guardrails.strip_citations(out.respuesta)
-    labels = list(dict.fromkeys(_source_label(by_id[i].meta) for i in ids))
+    # Una línea por documento, con sus apartados citados (si no, las respuestas largas
+    # acababan con una lista de 8-10 fuentes que repetía el mismo título).
+    by_doc: dict[str, list[str]] = {}
+    for i in ids:
+        meta = by_id[i].meta
+        secs = by_doc.setdefault(meta["documento"], [])
+        label = _source_label(meta)
+        if label != meta["documento"]:
+            sec = label[len(meta["documento"]) + 2 :]
+            if sec not in secs:
+                secs.append(sec)
     word = t("Fuente", "Source")
-    sources = "\n".join(f"📄 {word}: {lbl}" for lbl in labels)
+    sources = "\n".join(f"📄 {word}: {doc}" + (f" ({'; '.join(secs)})" if secs else "")
+                        for doc, secs in by_doc.items())  # fmt: skip
     text = f"{body}\n\n{sources}" if sources else body
     keep = guardrails.public_numbers(it.chunk.text for it in items)
     return guardrails.ensure_closing(guardrails.mask_pii(text, keep)), ids
@@ -79,13 +90,43 @@ def _problems(out: InfoOut, allowed: set[str]) -> list[str]:
     return probs
 
 
+# Búsquedas extra cuando la persona pregunta qué ayudas hay: una por cada ayuda de la KB
+# (requisitos y papeles) y una para la cita. Así la respuesta puede cubrir las tres ayudas y
+# terminar con dónde ir, aunque la consulta de la persona solo encaje con una.
+OVERVIEW_QUERIES = [
+    ("prestaciones económicas municipales Ayuntamiento de Telde requisitos generales", 2),
+    ("prestaciones económicas municipales Telde documentación que hay que presentar", 1),
+    ("ingreso mínimo vital requisitos quién puede pedirlo", 2),
+    ("ingreso mínimo vital documentación solicitud", 1),
+    ("renta canaria de ciudadanía requisitos personas destinatarias", 2),
+    ("renta canaria de ciudadanía documentación solicitud", 1),
+    ("cita previa Servicios Sociales Telde oficina según el barrio Unidades de Trabajo Social", 2),
+]
+MAX_OVERVIEW_ITEMS = 16
+
+
+def _with_overview(retriever, items: list[Retrieved]) -> list[Retrieved]:
+    seen = {it.id for it in items}
+    out = list(items)
+    for q, k in OVERVIEW_QUERIES:
+        for it in retriever.retrieve(q, top_k=k).items[:k]:
+            if it.id not in seen and len(out) < MAX_OVERVIEW_ITEMS:
+                seen.add(it.id)
+                out.append(it)
+    return out
+
+
 def answer(
     llm: LLMProvider,
     retriever: HybridRetriever,
     question: str,
     search_query: str | None = None,
     history: list[dict] | None = None,
+    overview: bool = False,
 ) -> InfoResult:
+    """`overview`: la persona cuenta su situación o pregunta qué ayudas hay. Entonces se busca
+    también en cada ayuda de la KB y en cómo pedir cita, y la respuesta sigue el formato
+    ayudas → condiciones → papeles → dónde ir (INFO_OVERVIEW)."""
     if is_en() and search_query:
         query = search_query  # la KB está en español: se busca con la consulta del router
     elif search_query and search_query != question:
@@ -93,8 +134,11 @@ def answer(
     else:
         query = question
     res = retriever.retrieve(query)
-    system = INFO_SYSTEM + llm_language_rule()
-    retrieved = [it.id for it in res.items]
+    items = list(res.items)
+    if overview and res.sufficient:
+        items = _with_overview(retriever, items)
+    system = INFO_SYSTEM + (INFO_OVERVIEW if overview else "") + llm_language_rule()
+    retrieved = [it.id for it in items]
     if not res.sufficient:
         return InfoResult(NO_SE, "sin_info", retrieved=retrieved)
 
@@ -103,7 +147,7 @@ def answer(
     messages.append(
         {
             "role": "user",
-            "content": f"{build_context(res.items)}\n\n<pregunta>\n{question}\n</pregunta>",
+            "content": f"{build_context(items)}\n\n<pregunta>\n{question}\n</pregunta>",
         }
     )
 
@@ -119,7 +163,7 @@ def answer(
                               raw=out.respuesta, issues=issues)  # fmt: skip
         probs = _problems(out, allowed)
         if not probs:
-            text, ids = render(out, res.items)
+            text, ids = render(out, items)
             # Pregunta aclaratoria "pura" (sin información citada): sin fuentes ni cierre.
             # Si además orienta con datos citados, cuenta como respuesta informativa normal.
             if out.es_pregunta_aclaratoria and not ids:

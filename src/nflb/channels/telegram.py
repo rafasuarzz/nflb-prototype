@@ -58,12 +58,40 @@ def _allowed(update: Update) -> bool:
     return bool(update.effective_user) and update.effective_user.id in allowed
 
 
+TG_LIMIT = 4000  # Telegram admite 4096 caracteres por mensaje; margen para el Markdown
+
+
+def split_message(text: str, limit: int = TG_LIMIT) -> list[str]:
+    """Parte un texto largo por párrafos (o por líneas si un párrafo no cabe)."""
+    if len(text) <= limit:
+        return [text]
+    pieces: list[tuple[str, str]] = []  # (separador previo, texto)
+    for block in text.split("\n\n"):
+        lines = [block] if len(block) <= limit else block.split("\n")
+        for j, line in enumerate(lines):
+            sep = "\n\n" if j == 0 else "\n"
+            for k in range(0, max(len(line), 1), limit):  # una línea enorme: a trozos
+                pieces.append((sep if k == 0 else "", line[k : k + limit]))
+    parts, cur = [], ""
+    for sep, p in pieces:
+        if cur and len(cur) + len(sep) + len(p) > limit:
+            parts.append(cur)
+            cur = ""
+        cur = f"{cur}{sep}{p}" if cur else p
+    if cur:
+        parts.append(cur)
+    return parts
+
+
 async def _reply(update: Update, text: str, markup=None) -> None:
     msg = update.effective_message
-    try:
-        await msg.reply_text(text, parse_mode=ParseMode.MARKDOWN, reply_markup=markup)
-    except Exception:  # si el Markdown falla, mejor texto plano que nada
-        await msg.reply_text(text, reply_markup=markup)
+    chunks = split_message(text)
+    for i, chunk in enumerate(chunks):
+        mk = markup if i == len(chunks) - 1 else None  # los botones, en el último trozo
+        try:
+            await msg.reply_text(chunk, parse_mode=ParseMode.MARKDOWN, reply_markup=mk)
+        except Exception:  # si el Markdown falla, mejor texto plano que nada
+            await msg.reply_text(chunk, reply_markup=mk)
 
 
 async def _guard(update: Update, need_consent: bool = True) -> str | None:

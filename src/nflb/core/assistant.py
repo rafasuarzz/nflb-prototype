@@ -71,7 +71,8 @@ class Assistant:
         elif r.intencion == "fuera_de_alcance":
             reply = Reply(safety.OUT_OF_SCOPE, "fuera_de_alcance")
         else:
-            res = info.answer(self.llm, self.retriever, text, r.consulta_busqueda, history)
+            res = info.answer(self.llm, self.retriever, text, r.consulta_busqueda, history,
+                              overview=r.busca_ayudas)
             reply = Reply(res.text, "informativa", res.status, res.citations, res.retrieved,
                           raw=res.raw, attempts=res.attempts)  # fmt: skip
         reply.latency_ms = int((time.perf_counter() - t0) * 1000)

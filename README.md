@@ -9,7 +9,7 @@ sustituye a la trabajadora social. Prototipo para la candidatura a Cities Delive
 
 | Qué hace | Cómo |
 |---|---|
-| Informa de qué ayudas *podrías consultar* | Respuestas ancladas a 17 fuentes oficiales, con la fuente citada |
+| Informa de qué ayudas *podrías consultar* | Respuestas ancladas a 17 fuentes oficiales, con la fuente citada. Si la persona cuenta su situación: ayudas → condiciones de la norma → papeles → dónde ir y cómo pedir cita |
 | Dice a qué oficina de Servicios Sociales ir | Según el barrio (callejero oficial), con dirección y cómo pedir cita |
 | Explica dónde y cómo conseguir cada papel | Fichas oficiales de cada organismo: por internet, teléfono o en persona, con o sin Cl@ve |
 | Prepara un resumen de 1 página para la cita | `/resumen` → ficha → confirmación → PDF |
@@ -53,8 +53,8 @@ La evaluación de `eval/report.md` se hizo en español.
 **Pruebas y evaluación**
 
 ```powershell
-uv run pytest -m "not integration"        # 104 pruebas unitarias, sin red
-uv run pytest                             # + integración (E5 real y cadena de voz): 106 en total
+uv run pytest -m "not integration"        # 108 pruebas unitarias, sin red
+uv run pytest                             # + integración (E5 real y cadena de voz): 110 en total
 uv run python -m eval.run                 # evaluación completa → eval/report.md (~5 min, usa la API)
 uv run python -m eval.wer                 # WER sobre las notas de voz de eval/audio/
 uv run ruff check src tests eval scripts
