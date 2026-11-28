@@ -25,7 +25,7 @@ def test_overview_searches_each_benefit_and_appointments():
     retr = _Retr([chunk("x")])
     r = Assistant(llm, retr).respond("Soy madre sola, ¿qué ayudas me recomiendas?")
     assert r.status == "ok"
-    assert len(retr.queries) == 1 + len(info.OVERVIEW_QUERIES)
+    assert len(retr.queries) == 2 + len(info.OVERVIEW_QUERIES)  # + papeles del tipo de ayuda
     assert any("cita previa" in q for q in retr.queries)
     system = [c for c in llm.calls if c[0] == "InfoOut"]
     assert system  # se llamó con el formato ampliado

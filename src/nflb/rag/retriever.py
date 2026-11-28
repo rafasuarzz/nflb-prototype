@@ -82,6 +82,11 @@ class HybridRetriever:
             else None
         )
 
+    def get(self, ids: list[str]) -> list[Retrieved]:
+        """Fragmentos concretos por id (los que no existan se ignoran)."""
+        by_id = {c.id: c for c in self._chunks}
+        return [Retrieved(by_id[i], 0.0, None, None, None) for i in ids if i in by_id]
+
     def retrieve(self, query: str, top_k: int | None = None) -> RetrievalResult:
         top_k = top_k or self.top_k
         if not self._chunks:

@@ -95,20 +95,31 @@ def _problems(out: InfoOut, allowed: set[str]) -> list[str]:
 # terminar con dónde ir, aunque la consulta de la persona solo encaje con una.
 OVERVIEW_QUERIES = [
     ("prestaciones económicas municipales Ayuntamiento de Telde requisitos generales", 2),
-    ("prestaciones económicas municipales Telde documentación que hay que presentar", 1),
     ("ingreso mínimo vital requisitos quién puede pedirlo", 2),
-    ("ingreso mínimo vital documentación solicitud", 1),
     ("renta canaria de ciudadanía requisitos personas destinatarias", 2),
-    ("renta canaria de ciudadanía documentación solicitud", 1),
     ("cita previa Servicios Sociales Telde oficina según el barrio Unidades de Trabajo Social", 2),
 ]
-MAX_OVERVIEW_ITEMS = 16
+# Listas CONCRETAS de papeles de cada ayuda: se añaden siempre, para que la respuesta nombre
+# cada documento en vez de remitir a "el anexo" o a "la documentación que acredite…".
+OVERVIEW_DOCS = [
+    "telde-web-documentacion-p1", "telde-web-documentacion-p2", "telde-web-documentacion-p3",
+    "ley-imv-art21-p1", "ley-imv-art21-p2",
+    "rcc-sede-reconocimiento-del-derecho-a-l",
+]  # fmt: skip
+MAX_OVERVIEW_ITEMS = 20
 
 
-def _with_overview(retriever, items: list[Retrieved]) -> list[Retrieved]:
+def _with_overview(retriever, items: list[Retrieved], query: str = "") -> list[Retrieved]:
     seen = {it.id for it in items}
     out = list(items)
-    for q, k in OVERVIEW_QUERIES:
+    get = getattr(retriever, "get", None)
+    for it in get(OVERVIEW_DOCS) if get else []:
+        if it.id not in seen:
+            seen.add(it.id)
+            out.append(it)
+    # Papeles propios del tipo de ayuda que encaja con lo que cuenta (Anexo VI de la ordenanza).
+    extra = [(f"documentación que hay que aportar para la prestación de {query}", 2)] if query else []
+    for q, k in [*extra, *OVERVIEW_QUERIES]:
         for it in retriever.retrieve(q, top_k=k).items[:k]:
             if it.id not in seen and len(out) < MAX_OVERVIEW_ITEMS:
                 seen.add(it.id)
@@ -136,7 +147,7 @@ def answer(
     res = retriever.retrieve(query)
     items = list(res.items)
     if overview and res.sufficient:
-        items = _with_overview(retriever, items)
+        items = _with_overview(retriever, items, search_query or question)
     system = INFO_SYSTEM + (INFO_OVERVIEW if overview else "") + llm_language_rule()
     retrieved = [it.id for it in items]
     if not res.sufficient:
