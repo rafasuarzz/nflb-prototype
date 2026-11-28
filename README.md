@@ -106,7 +106,7 @@ core/guardrails.py  frases prohibidas (también en negativo), citas válidas, da
    evaluación es la medida que importa.
 5. **La urgencia se detecta en dos capas:** primero reglas fijas (derivan aunque la API
    falle), después el clasificador. El bloque de urgencias es texto fijo. Solo muestra los
-   teléfonos con `verificado: true` en `data/contactos.yaml` (hoy, solo el 112).
+   teléfonos con `verificado: true` en `data/contactos.yaml` (112, 016, 024 y Servicios Sociales de Telde).
 6. **El plazo lo calcula el sistema, no el modelo:** días hábiles desde el día siguiente a la
    notificación (Ley 39/2015, art. 30), sin sábados, domingos ni festivos
    (`data/festivos.yaml`). Siempre se presenta como **fecha límite estimada**.
@@ -170,8 +170,10 @@ Pendientes conocidos:
 - Libro de familia: no hay ficha oficial estática (desde 2021 no se expiden nuevos).
 - Fiestas locales de Telde y la insular de Gran Canaria (vacías).
 - Verificación de los festivos nacionales y autonómicos.
-- Verificación del 016, el 024 y el teléfono de Servicios Sociales de Telde (828 013 615,
-  verificado el 2026-11-28 a partir de telde.es; sale en el bloque de urgencias).
+
+Teléfonos del bloque de urgencias, verificados el 2026-11-28 en la web oficial de cada
+organismo (`data/contactos.yaml`): 112, 016 (Ministerio de Igualdad), 024 (Ministerio de
+Sanidad) y 828 013 615 (Servicios Sociales de Telde).
 
 ## 5. Limitaciones de privacidad del prototipo
 

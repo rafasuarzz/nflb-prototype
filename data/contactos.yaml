@@ -11,18 +11,22 @@ contactos:
     verificado: true
 
   - id: violencia-genero
-    nombre: "Atención a víctimas de violencia de género"
+    nombre: "Atención a todas las formas de violencia contra las mujeres"
     telefono: "016"
-    cuando: "Violencia de género (gratis, no deja rastro en la factura)"
-    fuente: "https://violenciagenero.igualdad.gob.es/"   # PENDIENTE de verificar por Rafa
-    verificado: false
+    cuando: "Gratuito, confidencial y 24 horas. También por WhatsApp en el 600 000 016"
+    nombre_en: "Help line for all forms of violence against women"
+    cuando_en: "Free, confidential, 24 hours, with interpreters in many languages including English. Also on WhatsApp at 600 000 016"
+    fuente: "https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/"   # Ministerio de Igualdad; verificado por Rafa el 2026-11-28
+    verificado: true
 
   - id: conducta-suicida
     nombre: "Línea de atención a la conducta suicida"
     telefono: "024"
-    cuando: "Si piensas en quitarte la vida o temes por alguien"
-    fuente: "https://www.sanidad.gob.es/linea024/"       # PENDIENTE de verificar por Rafa
-    verificado: false
+    cuando: "Si piensas en quitarte la vida o temes por alguien. Gratuito, confidencial y 24 horas"
+    nombre_en: "Suicide prevention line (Línea 024)"
+    cuando_en: "If you are thinking about ending your life or are worried about someone. Free, confidential, 24 hours"
+    fuente: "https://www.sanidad.gob.es/linea024/"       # Ministerio de Sanidad; verificado por Rafa el 2026-11-28
+    verificado: true
 
   - id: servicios-sociales-telde
     nombre: "Servicios Sociales del Ayuntamiento de Telde"
