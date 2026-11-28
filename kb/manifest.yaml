@@ -82,6 +82,41 @@ fuentes:
     verificada_por_rafa: false
     validado_por_servicios_sociales: false
 
+  # --- Dónde están los Servicios Sociales de Telde (añadidas el 2026-11-28) ---
+
+  - id: telde-ss-atencion
+    documento: "Servicio de Atención Social (Unidades de Trabajo Social): qué es y cómo pedir cita — web del Ayuntamiento de Telde"
+    ambito: municipal
+    url: "https://www.telde.es/areas/servicios-sociales-y-solidaridad/servicios-sociales/servicios-y-programas/servicio-de-atencion-social/"
+    archivo: telde-ss-atencion-social.html
+    formato: web_html
+    excluir: []
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  # Fuente DERIVADA: la genera scripts/build_zonas.py uniendo dos páginas oficiales:
+  # - el callejero de Servicios Sociales (kb/sources/telde-ss-callejero.pdf):
+  #   calle → barrio → zona;
+  # - el listado de teléfonos de Servicios Sociales (kb/sources/telde-ss-oficinas.html,
+  #   https://www.telde.es/ayuntamiento/contactar/listado-de-telefonos/servicios-sociales/):
+  #   zona → oficina, y centros.
+  # El listado no se carga directamente porque al trocearlo se separan las direcciones de su
+  # zona. Solo barrios, no calles. Si cambia alguna de las dos páginas, vuelve a ejecutar el
+  # script.
+  - id: telde-ss-zonas
+    documento: "Servicios Sociales de Telde: a qué oficina ir según el barrio, direcciones, teléfonos y centros (callejero y listado de teléfonos de Servicios Sociales del Ayuntamiento de Telde)"
+    ambito: municipal
+    url: "https://www.telde.es/wp-content/uploads/2022/07/callejero.pdf"
+    archivo: telde-ss-zonas.html
+    formato: web_html
+    excluir: []
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
   # --- Dónde y cómo conseguir los papeles más pedidos (añadidas el 2026-11-28) ---
   # Fichas del organismo que emite cada documento. Mismo flujo de verificación que el resto.
 

@@ -26,7 +26,7 @@ contactos:
 
   - id: servicios-sociales-telde
     nombre: "Servicios Sociales del Ayuntamiento de Telde"
-    telefono: null                                       # PENDIENTE: teléfono verificado
-    cuando: "Para contarles hoy mismo lo que pasa"
-    fuente: null
+    telefono: "828 013 615"
+    cuando: "Para contarles hoy mismo lo que pasa (cita también en citaserviciossociales@telde.es)"
+    fuente: "https://www.telde.es/ayuntamiento/contactar/listado-de-telefonos/servicios-sociales/"   # descargada el 2026-11-28; PENDIENTE de verificar por Rafa
     verificado: false

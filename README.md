@@ -9,7 +9,8 @@ sustituye a la trabajadora social. Prototipo para la candidatura a Cities Delive
 
 | Qué hace | Cómo |
 |---|---|
-| Informa de qué ayudas *podrías consultar* | Respuestas ancladas a 15 fuentes oficiales, con la fuente citada |
+| Informa de qué ayudas *podrías consultar* | Respuestas ancladas a 17 fuentes oficiales, con la fuente citada |
+| Dice a qué oficina de Servicios Sociales ir | Según el barrio (callejero oficial), con dirección y cómo pedir cita |
 | Explica dónde y cómo conseguir cada papel | Fichas oficiales de cada organismo: por internet, teléfono o en persona, con o sin Cl@ve |
 | Prepara un resumen de 1 página para la cita | `/resumen` → ficha → confirmación → PDF |
 | Convierte la foto de un requerimiento en tareas | Foto → lista de papeles → fecha límite estimada → recordatorios |
@@ -52,8 +53,8 @@ La evaluación de `eval/report.md` se hizo en español.
 **Pruebas y evaluación**
 
 ```powershell
-uv run pytest -m "not integration"        # 101 pruebas unitarias, sin red
-uv run pytest                             # + integración (E5 real y cadena de voz): 103 en total
+uv run pytest -m "not integration"        # 103 pruebas unitarias, sin red
+uv run pytest                             # + integración (E5 real y cadena de voz): 105 en total
 uv run python -m eval.run                 # evaluación completa → eval/report.md (~5 min, usa la API)
 uv run python -m eval.wer                 # WER sobre las notas de voz de eval/audio/
 uv run ruff check src tests eval scripts
@@ -84,7 +85,7 @@ core/guardrails.py  frases prohibidas (también en negativo), citas válidas, da
 - **LLM desacoplado:** interfaz `LLMProvider` (`llm/base.py`) con `AnthropicProvider` y un
   esqueleto `OpenAIProvider`. El núcleo no importa ningún SDK.
 - **Base de conocimiento:** `kb/manifest.yaml` → `scripts/ingest.py` trocea **por artículo o
-  sección** (425 fragmentos), calcula embeddings locales y carga la BD. Es idempotente.
+  sección** (430 fragmentos), calcula embeddings locales y carga la BD. Es idempotente.
 - **Almacenamiento:** SQLite (`var/nflb.db`). La especificación pide PostgreSQL + pgvector;
   Docker no estaba disponible, así que se implementó la misma interfaz `VectorStore` sobre
   SQLite. `docker-compose.yml` queda preparado para el piloto.
@@ -112,7 +113,7 @@ core/guardrails.py  frases prohibidas (también en negativo), citas válidas, da
 
 ## 4. Fuentes y flujo de validación
 
-`kb/manifest.yaml` recoge las 15 fuentes oficiales con su URL y su fecha.
+`kb/manifest.yaml` recoge las 17 fuentes oficiales con su URL y su fecha.
 
 **Ayudas (6):**
 
@@ -122,6 +123,15 @@ core/guardrails.py  frases prohibidas (también en negativo), citas válidas, da
 - IMV en lectura fácil (Ministerio de Inclusión).
 - Ley 5/2022 de la Renta Canaria de Ciudadanía (consolidada).
 - Trámite 7441 de la sede del Gobierno de Canarias.
+
+**Dónde están los Servicios Sociales de Telde (2):**
+
+- Servicio de Atención Social (Unidades de Trabajo Social) y cómo pedir cita, de telde.es.
+- **A qué oficina ir según el barrio.** Es una fuente derivada: `scripts/build_zonas.py` une
+  el callejero oficial de Servicios Sociales (calle → barrio → zona, en PDF) con el listado de
+  teléfonos de Servicios Sociales (zona → oficina, y centros). Solo publica barrios, no
+  calles, así que nadie tiene que dar su dirección. Si cambia el callejero o el listado, hay
+  que volver a ejecutar el script y después `scripts/ingest.py`.
 
 **Dónde conseguir los papeles (9),** cada una del organismo que emite el documento:
 
@@ -160,7 +170,8 @@ Pendientes conocidos:
 - Libro de familia: no hay ficha oficial estática (desde 2021 no se expiden nuevos).
 - Fiestas locales de Telde y la insular de Gran Canaria (vacías).
 - Verificación de los festivos nacionales y autonómicos.
-- Verificación del 016, el 024 y el teléfono de Servicios Sociales de Telde.
+- Verificación del 016, el 024 y el teléfono de Servicios Sociales de Telde (828 013 615,
+  ya rellenado desde telde.es en `data/contactos.yaml`; falta poner `verificado: true`).
 
 ## 5. Limitaciones de privacidad del prototipo
 
