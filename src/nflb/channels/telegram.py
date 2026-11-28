@@ -287,8 +287,9 @@ async def on_file(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         return
     docs = [d.documento for d in x.documentos_requeridos]
     helps = await asyncio.to_thread(
-        requirement.instructions_for, llm, get_assistant().retriever, docs
-    )
+        requirement.instructions_for, llm, get_assistant().retriever, docs,
+        requirement.search_queries(x),
+    )  # fmt: skip
     tasks = requirement.tasks_from(x, helps)
     deadline = requirement.compute_deadline(x)
     ctx.user_data["req"] = {

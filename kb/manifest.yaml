@@ -82,9 +82,126 @@ fuentes:
     verificada_por_rafa: false
     validado_por_servicios_sociales: false
 
+  # --- Dónde y cómo conseguir los papeles más pedidos (añadidas el 2026-11-28) ---
+  # Fichas del organismo que emite cada documento. Mismo flujo de verificación que el resto.
+
+  - id: telde-padron
+    documento: "Trámites presenciales de Estadística (padrón): certificado y volante de empadronamiento — web del Ayuntamiento de Telde"
+    ambito: municipal
+    url: "https://www.telde.es/tramites-presenciales/estadistica/"
+    archivo: telde-padron-tramites.html
+    formato: web_html
+    excluir: []
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: telde-oac
+    documento: "Estadística (padrón municipal, certificado y volante de empadronamiento): teléfono, dirección y correo de contacto en la Oficina de Atención a la Ciudadanía — web del Ayuntamiento de Telde"
+    ambito: municipal
+    url: "https://www.telde.es/areas/servicios-generales/estadistica/"
+    archivo: telde-padron-contacto.html
+    formato: web_html
+    excluir: []
+    fecha_documento: "2026-01-16"
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: ss-vida-laboral
+    documento: "Informe de tu vida laboral — Import@ss, Seguridad Social"
+    ambito: estatal
+    url: "https://portal.seg-social.gob.es/wps/portal/importass/importass/Categorias/Vida+laboral+e+informes/Informes+sobre+tu+situacion+laboral/informe+de+tu+vida+laboral"
+    archivo: ss-vida-laboral.html
+    formato: web_html
+    excluir: []
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: ss-cert-prestaciones
+    documento: "Certificado integral de prestaciones — Revista de la Seguridad Social"
+    ambito: estatal
+    url: "https://revista.seg-social.es/-/certificado-integral-de-prestaciones"
+    archivo: ss-certificado-integral.html
+    formato: web_html
+    excluir: []
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: sepe-certificados
+    documento: "Obtención de certificados (prestaciones por desempleo) — Sede electrónica del SEPE"
+    ambito: estatal
+    url: "https://sede.sepe.gob.es/portalSede/procedimientos-y-servicios/personas/proteccion-por-desempleo/obtencion-de-certificados.html"
+    archivo: sepe-certificados.html
+    formato: web_html
+    excluir: ["cookies", "^De terceros", "^Obtención de certificados"]   # aviso de cookies
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: aeat-irpf
+    documento: "Solicitud de un certificado tributario de IRPF — Sede electrónica de la Agencia Tributaria"
+    ambito: estatal
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/certificados-tributarios-ayuda-tecnica/solicitud-certificado-tributario-irpf.html"
+    archivo: aeat-certificado-irpf.html
+    formato: web_html
+    excluir: []
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: justicia-rc
+    documento: "Preguntas frecuentes sobre la solicitud de certificados del Registro Civil (nacimiento, matrimonio y defunción) — Sede del Ministerio de Justicia"
+    ambito: estatal
+    url: "https://sede.mjusticia.gob.es/informacion-ayuda/faq-registro-civil"
+    archivo: justicia-certificados-rc.html
+    formato: web_html
+    excluir: []
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: sce-demanda
+    documento: "Cómo contactar con el Servicio Canario de Empleo para realizar un trámite (inscripción como demandante de empleo) — Gobierno de Canarias"
+    ambito: autonomico
+    url: "https://www.gobiernodecanarias.org/empleo/sce/principal/buscador_contenidos/detalle/Como-contactar-con-el-Servicio-Canario-de-Empleo-para-realizar-un-tramite/"
+    archivo: sce-demanda-empleo.html
+    formato: web_html
+    excluir: ["cookies", "^Enviando un correo"]   # apartado para empresas
+    fecha_documento: null
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
+  - id: clave
+    documento: "Registrarte en Cl@ve, en lectura fácil — Punto de Acceso General (administracion.gob.es)"
+    ambito: estatal
+    url: "https://administracion.gob.es/lectura-facil/registrarte-en-clave"
+    archivo: clave-lectura-facil.html
+    formato: web_html
+    excluir: []
+    fecha_documento: "2025-06-23"
+    fecha_descarga: "2026-11-28"
+    verificada_por_rafa: false
+    validado_por_servicios_sociales: false
+
 # Descartadas:
 # - imv.seg-social.es: es una aplicación que necesita JavaScript; no devuelve texto.
 # - telde.es/tramites-presenciales/servicios-sociales: solo es una lista de formularios.
-# PENDIENTE: certificado de empadronamiento en Telde (no se ha encontrado la ficha oficial
-# en telde.sedelectronica.es). Sin esta fuente, el asistente dirá "Pregunta en tu Unidad
-# de Trabajo Social cómo conseguirlo".
+# - telde.sedelectronica.es/census: el padrón en la sede de Telde exige identificarse; sin
+#   sesión no hay texto. Se usan las páginas de telde.es (trámites presenciales y contacto).
+# - sede.mjusticia.gob.es/tramites/certificado-nacimiento y la ficha de mjusticia.gob.es: el
+#   contenido se carga con JavaScript. Se usan las preguntas frecuentes de la sede.
+# - sede.seg-social.gob.es (certificado de prestaciones): página de aplicación sin texto. Se
+#   usa la ficha de la Revista de la Seguridad Social.
+# - Fichas 4038, 4811, 4817, 5763, 11001 de la sede de Canarias: no son la inscripción como
+#   demandante de empleo (ofertas, subvenciones, retorno, acuerdo de actividad).
+# PENDIENTE: libro de familia (desde 2021 no se expiden nuevos; no hay ficha oficial estática).

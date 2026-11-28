@@ -206,6 +206,11 @@ def status_mark(ok: bool) -> str:
 # ------------------------------------------------------------------ informe
 
 
+def _n_sources() -> int:
+    manifest = yaml.safe_load((ROOT_DIR / "kb" / "manifest.yaml").read_text(encoding="utf-8"))
+    return len(manifest["fuentes"])
+
+
 def write_report(results: list[Result], m: dict, req: dict | None, used_judge: bool) -> str:
     s = get_settings()
     claims_total = len({r.id for r in m["regex_claims"]} | {r.id for r in m["judge_claims"]})
@@ -219,7 +224,8 @@ def write_report(results: list[Result], m: dict, req: dict | None, used_judge: b
         f"- Modelo del asistente: `{s.anthropic_model}` · Juez: "
         + (f"`{s.effective_judge_model}`" if used_judge else "no ejecutado (`--no-judge`)"),
         f"- Casos sintéticos ejecutados: **{m['n']}** (sin datos reales)",
-        "- Base de conocimiento: 6 fuentes oficiales, **pendientes de verificación manual**",
+        f"- Base de conocimiento: {_n_sources()} fuentes oficiales, "
+        "**pendientes de verificación manual**",
         "",
         "> Las cifras de la candidatura deben salir de este informe. Si un objetivo no se ",
         "> cumple, aparece tal cual. Las métricas automáticas (A) y las revisadas a mano (M) ",

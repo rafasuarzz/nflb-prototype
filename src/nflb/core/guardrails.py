@@ -66,9 +66,36 @@ _PII = [
 _ALLOWED_NUMBERS = {"112", "016", "024", "060", "020"}
 
 
-def mask_pii(text: str) -> str:
+_PHONE_RX, _EMAIL_RX = _PII[3][0], _PII[4][0]
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s+]", "", s).lower()
+
+
+def public_numbers(texts) -> set[str]:
+    """Teléfonos y correos que aparecen en las fuentes oficiales recuperadas.
+
+    Son de organismos públicos (oficinas, líneas de información), así que se pueden mostrar.
+    Los datos de la persona nunca están en la KB, por lo que se siguen ocultando.
+    """
+    found: set[str] = set()
+    for t in texts:
+        found |= {_norm(m.group(0)) for m in _PHONE_RX.finditer(t)}
+        found |= {_norm(m.group(0)) for m in _EMAIL_RX.finditer(t)}
+    return found
+
+
+def mask_pii(text: str, keep: set[str] | frozenset[str] = frozenset()) -> str:
+    def repl_for(r: str):
+        def _sub(m: re.Match) -> str:
+            v = m.group(0)
+            return v if v in _ALLOWED_NUMBERS or _norm(v) in keep else r
+
+        return _sub
+
     for rx, repl in _PII:
-        text = rx.sub(lambda m, r=repl: m.group(0) if m.group(0) in _ALLOWED_NUMBERS else r, text)
+        text = rx.sub(repl_for(repl), text)
     return text
 
 

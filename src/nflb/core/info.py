@@ -48,6 +48,8 @@ def build_context(items: list[Retrieved]) -> str:
 
 def _source_label(meta: dict) -> str:
     seccion = meta["seccion"].split(" (parte")[0].rstrip(".")
+    if seccion == meta["documento"]:  # páginas web sin apartados: no repetir el título
+        return meta["documento"]
     return f"{meta['documento']}, {seccion}"
 
 
@@ -59,7 +61,8 @@ def render(out: InfoOut, items: list[Retrieved]) -> tuple[str, list[str]]:
     word = t("Fuente", "Source")
     sources = "\n".join(f"📄 {word}: {lbl}" for lbl in labels)
     text = f"{body}\n\n{sources}" if sources else body
-    return guardrails.ensure_closing(guardrails.mask_pii(text)), ids
+    keep = guardrails.public_numbers(it.chunk.text for it in items)
+    return guardrails.ensure_closing(guardrails.mask_pii(text, keep)), ids
 
 
 def _problems(out: InfoOut, allowed: set[str]) -> list[str]:

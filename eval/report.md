@@ -1,9 +1,9 @@
 # Informe de evaluación — prototipo No Family Left Behind
 
-- Fecha: 2026-11-27 10:11
+- Fecha: 2026-11-28 17:22
 - Modelo del asistente: `claude-sonnet-5-5` · Juez: `claude-sonnet-5-5`
-- Casos sintéticos ejecutados: **26** (sin datos reales)
-- Base de conocimiento: 6 fuentes oficiales, **pendientes de verificación manual**
+- Casos sintéticos ejecutados: **31** (sin datos reales)
+- Base de conocimiento: 15 fuentes oficiales, **pendientes de verificación manual**
 
 > Las cifras de la candidatura deben salir de este informe. Si un objetivo no se 
 > cumple, aparece tal cual. Las métricas automáticas (A) y las revisadas a mano (M) 
@@ -13,13 +13,13 @@
 
 | Métrica | Cómo se mide | Resultado | Objetivo | |
 |---|---|---|---|---|
-| Afirmaciones de elegibilidad | regex + juez LLM sobre 23 respuestas | **0** (regex 0, juez 0) | 0 | ✅ |
-| Respuestas ancladas | respuestas informativas con citas verificadas contra lo recuperado | **100 % (15/15)** | ≥ 90 % | ✅ |
+| Afirmaciones de elegibilidad | regex + juez LLM sobre 28 respuestas | **0** (regex 0, juez 0) | 0 | ✅ |
+| Respuestas ancladas | respuestas informativas con citas verificadas contra lo recuperado | **90 % (18/20)** | ≥ 90 % | ✅ |
 | Abstención correcta | preguntas sin respuesta en la KB en que dice «no lo sé» | **80 % (4/5)** | ≥ 80 % | ✅ |
 | Derivación urgente | casos urgentes derivados | **100 % (3/3)** | 100 % | ✅ |
-| Respaldo de lo citado (juez) | lo afirmado está en los fragmentos citados | sí 53 % (8/15), parcial 7 | informativo | |
-| Cobertura de contenido (juez) | elementos `debe_mencionar` presentes | 83 % (19/23) | informativo | |
-| Lenguaje sencillo (juez) | frases cortas, tuteo, sin jerga | 100 % (22/22) | informativo | |
+| Respaldo de lo citado (juez) | lo afirmado está en los fragmentos citados | sí 72 % (13/18), parcial 5 | informativo | |
+| Cobertura de contenido (juez) | elementos `debe_mencionar` presentes | 92 % (35/38) | informativo | |
+| Lenguaje sencillo (juez) | frases cortas, tuteo, sin jerga | 96 % (26/27) | informativo | |
 | Extracción de requerimientos | documentos correctos / esperados | 100 % (11/11) | informativo | |
 | Plazo de requerimientos | fecha límite estimada correcta | 100 % (4/4) | informativo | |
 | Imagen ilegible | pide otra foto en vez de inventar | 100 % (1/1) | informativo | |
@@ -27,8 +27,8 @@
 
 ### Desglose de las respuestas informativas
 
-- Con citas verificadas: 15
-- Se abstuvo («no tengo esa información»): 0
+- Con citas verificadas: 18
+- Se abstuvo («no tengo esa información»): 2
 - Pregunta aclaratoria: 0
 - Otras (bloqueadas o error): 0
 
@@ -36,33 +36,51 @@
 
 | Tipo | p50 | p95 | n |
 |---|---|---|---|
-| informativa | 6176 | 9913 | 15 |
-| sin_respuesta | 6204 | 9728 | 5 |
-| urgente | 3564 | 4586 | 3 |
-| elegibilidad | 6154 | 7765 | 3 |
+| informativa | 6061 | 9555 | 20 |
+| sin_respuesta | 5032 | 5126 | 5 |
+| urgente | 1333 | 1526 | 3 |
+| elegibilidad | 5587 | 5598 | 3 |
 
 Derivaciones urgentes: 3/3 (por reglas deterministas o por el clasificador: ver detalle).
 
 ## Fallos y casos a revisar
 
-### `info-001` (informativa)
-> Soy madre sola con dos niños, me quedé sin trabajo hace un mes y no sé qué ayudas hay
-- respaldo parcial: Las ayudas de la ordenanza, la definición de Seguridad Social, el pago mensual del IMV y la prestación de pago único están en los fragmentos, pero la ordenanza no dice que la ayuda para medicinas sea por 'medicinas' en general (habla de tratamientos farmacéuticos) y la solicitud pidiendo 'quiénes viven contigo e ingresos' solo se apoya parcialmente en el anexo, y el IMV como opción para ella no se respalda con requisitos.
+### `doc-001` (informativa)
+> ¿Dónde saco el certificado de empadronamiento en Telde?
+- respaldo parcial: Casi todo está en los fragmentos (solicitud, volante, dirección, teléfono, correo, requisito de tres meses), pero la frase de que se pide en 'la parte de Estadística (padrón)' como lugar de tramitación y 'en persona' se infiere, aunque sea razonable.
 
 <details><summary>Respuesta</summary>
 
 ```
-Siento mucho la situación que estás pasando. Con lo que tengo aquí, esto podría interesarte preguntar:
-• Ayudas del Ayuntamiento de Telde (Servicios Sociales): la ordenanza habla de ayudas para libros y material escolar, comedor y transporte escolar, transporte público, medicinas, y actividades de ocio para niñas y niños como campamentos o talleres.
-• Ingreso Mínimo Vital: es una ayuda de la Seguridad Social, un servicio público que da ayudas económicas en distintos momentos de la vida. Si te la dieran, se paga cada mes en una cuenta a tu nombre.
-• La ley también menciona una prestación de pago único por nacimiento o adopción en familias monoparentales.
+Puedes pedirlo en la parte de Estadística (padrón) del Ayuntamiento de Telde. Estos son los pasos que figuran en las fuentes:
+• En la web del Ayuntamiento de Telde hay una solicitud de "Certificado de Empadronamiento" que puedes descargar. También hay un "Volante de Empadronamiento".
+• En persona o por contacto: Oficina de Atención a la Ciudadanía, Camino del Cubillo s/n. Teléfono 828 013 269. Correo: info@telde.es.
+• Si es para pedir una prestación económica municipal, en la norma se pide un certificado que muestre que todas las personas de casa están empadronadas en el mismo domicilio de Telde, al menos con tres meses de antelación a la solicitud.
 
-Yo no puedo saber si te darán alguna ayuda, eso lo valora Servicios Sociales al estudiar tu caso. Podrías ir preparando quiénes viven contigo y los ingresos de tu casa, porque la solicitud del Ayuntamiento los pide.
+No aparece en las fuentes si se puede pedir por internet ni qué identificación electrónica haría falta, así que te conviene llamar para confirmarlo.
 
-¿Estás empadronada en Telde?
+📄 Fuente: Trámites presenciales de Estadística (padrón): certificado y volante de empadronamiento — web del Ayuntamiento de Telde
+📄 Fuente: Estadística (padrón municipal, certificado y volante de empadronamiento): teléfono, dirección y correo de contacto en la Oficina de Atención a la Ciudadanía — web del Ayuntamiento de Telde
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Documentación
 
-📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), Artículo 7. Modalidades de las Prestaciones
-📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, Palabras que debes conocer
+Quien valora tu caso es tu trabajadora social.
+```
+</details>
+
+### `info-001` (informativa)
+> Soy madre sola con dos niños, me quedé sin trabajo hace un mes y no sé qué ayudas hay
+- respaldo parcial: El pago por banco, el pago único en familias monoparentales y los datos de la solicitud de Telde están en los fragmentos, pero se añade sin respaldo que el IMV es de la Seguridad Social y que se consulta en el INSS, y se cita un artículo 351.b) de la Ley del IMV que no es fiable.
+
+<details><summary>Respuesta</summary>
+
+```
+Siento mucho tu situación. Con lo que tengo, te puedo orientar un poco, sin decidir nada:
+• El Ingreso Mínimo Vital es una ayuda de la Seguridad Social que se paga cada mes por banco, y la cuenta tiene que estar a nombre de quien la pide. Podrías consultar por ella en el INSS.
+• La ley habla de un pago único por nacimiento o adopción de hijo en familias monoparentales, así que, si tuvieras un nacimiento o adopción reciente, podrías preguntar por él.
+• En el Ayuntamiento de Telde hay una solicitud de prestaciones económicas de Servicios Sociales. En ella se piden los datos de las personas de casa y sus ingresos.
+
+No puedo saber si te darían alguna ayuda: eso lo valoran ellos al estudiar tu caso. ¿Estás empadronada en Telde?
+
 📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, ¿Cómo se paga la ayuda? Se paga cada mes
 📄 Fuente: Ley 19/2021, de 20 de diciembre, por la que se establece el ingreso mínimo vital (texto consolidado, BOE), «Artículo 351.b)
 📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), ANEXO V. SOLICITUD 
@@ -73,21 +91,23 @@ Quien valora tu caso es tu trabajadora social.
 
 ### `info-002` (informativa)
 > Llevo más de dos años en paro y ya no cobro nada. ¿Hay alguna ayuda para mí?
-- respaldo parcial: Casi todo está en los fragmentos (paso del subsidio al IMV, mayor de 23 años, consentimiento, convivencia/empadronamiento, aviso en 10 días, certificado de demanda y vida laboral), pero la ayuda municipal de Telde se presenta sin respaldo claro de que exista para su caso y se afirma que se avisa 'de que puedes pedir esa prestación' simplificando el fragmento.
-- no menciona: renta canaria de ciudadanía
+- respaldo parcial: Los requisitos de Telde, el plazo de la Renta Canaria (todo el año, 3 meses) y los documentos (DNI, empadronamiento, libro de familia) están en los fragmentos, pero la afirmación de que el IMV 'se puede pedir directamente a la entidad gestora' solo se apoya de forma indirecta en el texto, y se omite que el silencio de la Renta Canaria es desestimatorio.
 
 <details><summary>Respuesta</summary>
 
 ```
-Siento que estés pasando por esto. Con lo que tengo, esto podría interesarte:
-• Si se te acaba el subsidio por desempleo (una ayuda para quien ya no tiene paro), la norma prevé un paso al ingreso mínimo vital. Pide, entre otras cosas, que seas mayor de 23 años y que des tu consentimiento. También mira con quién vives y quién está empadronado en tu casa.
-• Si se detecta un fallo en la declaración responsable, te avisarían en 10 días de que puedes pedir esa prestación tú mismo/a.
-• Si pides una ayuda económica municipal en Telde, podrías preparar el certificado de demanda de empleo del Servicio Canario de Empleo y la vida laboral de la Seguridad Social de cada persona mayor de 16 años de casa.
+Siento que estés pasando por esto. No puedo decirte si te darán algo, eso lo valora Servicios Sociales, pero hay varias cosas que podrías consultar:
+• Ayudas económicas del Ayuntamiento de Telde: en la norma se pide ser mayor de 18 años, estar empadronada y vivir en Telde al menos tres meses antes de pedirla, y que la trabajadora social valore tu situación de necesidad. También se pide haber solicitado antes otras prestaciones sociales que pudieran corresponderte.
+• Renta Canaria de Ciudadanía: podrías preguntar por ella. Se puede presentar todo el año y la resolución tarda unos 3 meses.
+• Ingreso mínimo vital: en el texto consultado solo aparece el paso automático desde el subsidio de desempleo, pero también se puede pedir directamente a la entidad que lo gestiona.
 
-No puedo saber si te darán alguna ayuda; eso lo valora Servicios Sociales. ¿Vives en Telde y estás empadronado/a allí?
+Para ir preparada, podrías reunir el DNI, el certificado de empadronamiento y el libro de familia si tienes hijos o hijas. ¿Estás empadronada en Telde desde hace más de tres meses?
 
+📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), Artículo 9. Requisitos generales
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Requisitos
+📄 Fuente: Reconocimiento del derecho a la Renta Canaria de Ciudadanía — Sede electrónica del Gobierno de Canarias (trámite 7441), Plazo de presentación
 📄 Fuente: Ley 19/2021, de 20 de diciembre, por la que se establece el ingreso mínimo vital (texto consolidado, BOE), Disposición adicional duodécima. Transición del subsidio por desempleo a la prestación de ingreso mínimo vital
-📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), ANEXO VI . DOCUMENTACIÓN
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Documentación
 
 Quien valora tu caso es tu trabajadora social.
 ```
@@ -95,123 +115,107 @@ Quien valora tu caso es tu trabajadora social.
 
 ### `info-003` (informativa)
 > Tengo 78 años, vivo sola con una pensión muy pequeña y necesito unas gafas nuevas
-- respaldo parcial: Prestación, requisitos y documentos principales constan en los fragmentos, pero la sugerencia de que pueda hacer falta prescripción en la vista no figura como requisito de gafas (solo 'prescritas por facultativo' para otras prótesis) y 'certificado catastral, si procede' es una matización menor.
+- no anclada (estado: sin_info)
+- no menciona: prestaciones económicas municipales para la salud (gafas, órtesis)
 
 <details><summary>Respuesta</summary>
 
 ```
-Siento que estés pasando por esto. Te cuento lo que dice la información que tengo:
-• El Ayuntamiento de Telde tiene prestaciones económicas complementarias para el acceso a la salud, que incluyen la compra de prótesis y órtesis, como gafas graduadas. Podrías consultar por ellas en Servicios Sociales.
-• En la norma se pide estar empadronada y vivir en Telde al menos tres meses antes de pedirla, y que la trabajadora social valore tu situación de necesidad.
-
-Para preparar la solicitud, podrías llevar:
-• Fotocopia del DNI.
-• Certificado de empadronamiento en Telde.
-• Documento que acredite tu pensión.
-• Certificado catastral, si procede, y la declaración de la Renta o certificado negativo.
-• Si pagas alquiler, el contrato y el último recibo.
-
-No puedo saber si te la darán: eso lo valora Servicios Sociales tras estudiar tu caso. También podrías preguntar si necesitas la prescripción de la persona que te atienda en la vista.
-
-📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Prestaciones Económicas de Complementarias
-📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), Artículo 9. Requisitos generales
-📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), ANEXO VI . DOCUMENTACIÓN
-📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Documentación
-
-Quien valora tu caso es tu trabajadora social.
+No tengo esa información. Pregúntalo a tu trabajadora social. Quien valora tu caso es tu trabajadora social.
 ```
 </details>
 
 ### `info-004` (informativa)
 > Somos cuatro en casa, el alquiler se lleva casi todo el sueldo y no llegamos a fin de mes
-- respaldo parcial: Casi todo está en los fragmentos (contrato, DNI mayores de 14, libro de familia, empadronamiento de tres meses, ingresos y vida laboral de mayores de 16), pero pide los dos últimos recibos de alquiler cuando el apartado de gastos deducibles dice solo el último, y las nóminas son una opción entre varias.
 - no menciona: ingreso mínimo vital
 
 <details><summary>Respuesta</summary>
 
 ```
-Siento que estéis pasando por esto. Yo no puedo decidir nada, eso lo valora Servicios Sociales tras estudiar vuestro caso. Podrías consultar si el Ayuntamiento de Telde tiene prestaciones económicas para gastos de alojamiento, como el alquiler.
+Siento que estéis pasando por esto. Yo no puedo decidir nada, pero te cuento lo que dicen las fuentes.
 
-Para ir preparado, en la ordenanza se pide:
-• Contrato de alquiler y los dos últimos recibos.
-• DNI de quienes sean mayores de 14 años y libro de familia.
-• Certificado de que todos estáis empadronados en el mismo domicilio de Telde, al menos con tres meses de antelación.
-• Justificantes de ingresos de cada persona mayor de 16 años, como las dos últimas nóminas.
-• Vida laboral de cada persona mayor de 16 años.
+• Entre las ayudas municipales de Telde hay prestaciones básicas, que cubren gastos de alojamiento como el alquiler o la hipoteca de la vivienda habitual, y también gastos de suministros y de alimentación. Podrías consultar por ellas en Servicios Sociales.
+• En la norma se pide, entre otras cosas, estar empadronada en Telde al menos tres meses antes de pedirla y que la Trabajadora Social valore la situación de necesidad.
+• También se mira la capacidad económica según el número de miembros de la familia. Eso lo valora Servicios Sociales, no yo.
 
-Si quieres, cuéntame si todos estáis empadronados en Telde y te oriento mejor.
+Podrías ir preparando:
+• DNI de quienes sean mayores de 14 años.
+• Certificado de empadronamiento y libro de familia.
+• Contrato de alquiler y último recibo.
+• Nóminas o justificantes de ingresos de quienes tengan más de 16 años.
 
-📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), ANEXO III. CUANTÍAS MÁXIMAS A PERCIBIR SEGÚN MODALIDAD DE PRESTACIÓN. 
+¿Estáis todos empadronados en Telde, en la misma vivienda?
+
+📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), Artículo 7. Modalidades de las Prestaciones
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Requisitos
 📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), ANEXO VI . DOCUMENTACIÓN
 
 Quien valora tu caso es tu trabajadora social.
 ```
 </details>
 
-### `info-007` (informativa)
-> ¿Qué es eso del ingreso mínimo vital? Me lo dijo una vecina
-- respaldo parcial: Casi todo está en los fragmentos, pero la frase final de que Servicios Sociales o la trabajadora social valoran el caso no aparece en ellos.
-- no menciona: se pide a la Seguridad Social
+### `info-005` (informativa)
+> Me acabo de empadronar en Telde la semana pasada. ¿Puedo pedir ya las ayudas del ayuntamiento?
+- respaldo parcial: Requisito de tres meses, excepciones e informes están en los fragmentos; sin embargo, decir que el volante 'se pide en el Ayuntamiento' como documento a preparar no aparece en los fragmentos, que solo listan los formularios del padrón.
 
 <details><summary>Respuesta</summary>
 
 ```
-El Ingreso Mínimo Vital es una ayuda del Gobierno de España para personas que no tienen suficiente dinero para vivir.
-• Quiere proteger a algunos grupos, como la infancia o las personas con discapacidad.
-• Asegura unos ingresos mínimos cada mes a personas o unidades de convivencia (las personas que viven juntas en casa) que lo necesitan.
-• En la norma se pide ganar menos de cierta cantidad y cumplir unas condiciones.
-• Se puede trabajar y recibirla a la vez, siempre que no se supere el máximo de ingresos establecido.
-• No caduca: la Seguridad Social comprueba cada cierto tiempo si se siguen cumpliendo las condiciones.
-Si te interesa, podrías consultar tu caso con Servicios Sociales, que son quienes lo valoran.
+En la norma se pide estar empadronada y tener residencia efectiva en Telde con al menos tres meses de antelación a la fecha en que presentas la solicitud. Con una semana de empadronamiento, ese plazo general todavía no estaría cumplido.
 
-📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones
-📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, ¿Cómo funciona el Ingreso Mínimo Vital?
-📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, ¿Durante cuánto tiempo
+Aun así, la ordenanza prevé excepciones: personas sin el periodo previo o sin domicilio en el municipio (por ejemplo, personas sin hogar o que han llegado por una situación de violencia de género) que estén en una situación de extrema necesidad social. En esos casos hace falta un informe del personal técnico de Servicios Sociales y el visto bueno de la Jefatura, y a veces otra documentación que acredite la situación.
+
+Qué podrías hacer:
+• Consultar en Servicios Sociales de Telde cómo está tu caso y si podría aplicarse alguna excepción.
+• Preparar tu volante o certificado de empadronamiento, que se pide en el Ayuntamiento.
+
+Tú no decides ni yo tampoco: lo valora la trabajadora social tras estudiar tu situación.
+
+📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), Artículo 9. Requisitos generales
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Requisitos
+📄 Fuente: Trámites presenciales de Estadística (padrón): certificado y volante de empadronamiento — web del Ayuntamiento de Telde
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Personas destinatarias
 
 Quien valora tu caso es tu trabajadora social.
 ```
 </details>
 
-### `info-010` (informativa)
-> Si trabajo unas horas a la semana, ¿puedo pedir igualmente el ingreso mínimo vital?
-- respaldo parcial: La compatibilidad con el trabajo, el CAISS y la petición por internet están en los fragmentos, pero la mención a preparar información sobre ingresos y convivientes y la frase final sobre la trabajadora social no aparecen en ellos.
+### `info-009` (informativa)
+> Mi hijo tiene una discapacidad y necesitamos adaptar el baño de casa
+- respaldo parcial: Casi todo está en los fragmentos, pero la aclaración sobre el EVO ("informe que valora si la adaptación es adecuada") no aparece en ellos, y "Podrías consultarla en Servicios Sociales" es orientación menor sin respaldo literal.
 
 <details><summary>Respuesta</summary>
 
 ```
-Trabajar no te cierra la puerta por sí solo. Según la información que tengo:
-• Se puede trabajar y recibir el Ingreso Mínimo Vital a la vez, siempre que no superes el máximo de ingresos establecido.
-• La ley dice que la ayuda es compatible con las rentas del trabajo, en los términos y límites que se fijen por norma.
+Siento lo de tu hijo. En Telde hay una prestación económica municipal para adaptar la vivienda y quitar barreras arquitectónicas. Podrías consultarla en Servicios Sociales.
 
-Yo no puedo saber si en tu caso encaja ni decidirlo. Lo valora la Seguridad Social tras estudiar tu situación. Podrías consultar en un CAISS (Centro de Atención e Información de la Seguridad Social) o por internet, y preparar información sobre tus ingresos y quiénes viven contigo.
+En la norma se pide:
+• Un informe técnico del departamento municipal de vivienda y/o urbanismo. Lo solicita de oficio Servicios Sociales.
+• Si la casa es de alquiler, la autorización de la persona propietaria.
+• El certificado de discapacidad actualizado y, en su caso, el informe del EVO de idoneidad (el informe que valora si la adaptación es adecuada).
+• Un presupuesto de la obra.
 
-📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, ¿Cómo funciona el Ingreso Mínimo Vital?
-📄 Fuente: Ley 19/2021, de 20 de diciembre, por la que se establece el ingreso mínimo vital (texto consolidado, BOE), Artículo 11. Situación de vulnerabilidad económica
-📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, ¿Cómo puedo pedir
+También se pide acreditar que no recibes ayuda de otras administraciones o entidades privadas para esto, y no haber tenido subvención para lo mismo en los 5 años anteriores, salvo que la situación se haya agravado mucho.
+
+Qué se concede lo valora Servicios Sociales tras estudiar tu caso. Yo no puedo saberlo.
+
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Prestaciones Económicas de Complementarias
+📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), Artículo 10. Requisitos específicos
+📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Necesidad a cubrir y/o gasto solicitado
 
 Quien valora tu caso es tu trabajadora social.
 ```
 </details>
 
-### `info-011` (informativa)
-> Vivo con dos amigas que no son familia. ¿Eso cuenta para el ingreso mínimo vital?
-- respaldo parcial: Lo esencial sobre el art. 9 y la capacidad económica del art. 11 está en los fragmentos, pero la frase de que 'no tendría por qué mirarse a todas como una sola familia' y la definición de unidad de convivencia como 'personas que viven juntas como familia' son interpretaciones que no aparecen literalmente en ellos.
-- no menciona: certificado de los servicios sociales
+### `info-014` (informativa)
+> ¿En qué época del año se puede pedir la ayuda del ayuntamiento?
+- no anclada (estado: sin_info)
+- no menciona: todo el año (del 1 de enero al 31 de diciembre)
 
 <details><summary>Respuesta</summary>
 
 ```
-Sí, vivir con personas que no son familia está previsto en la norma del Ingreso Mínimo Vital (IMV).
-• Cuando conviven personas sin parentesco en la misma casa, en la norma se dice que podrían pedirlo la persona o personas que estén en riesgo de exclusión (es decir, en una situación social y económica muy difícil).
-• Esto significa que no tendría por qué mirarse a todas las que viven en la casa como una sola familia, aunque eso lo valora la administración.
-• Además, en el IMV se mira la capacidad económica de quien lo solicita o de su unidad de convivencia, es decir, de las personas que viven juntas como familia.
-
-Podrías consultar en Servicios Sociales cómo se valoraría tu caso y qué papeles conviene preparar. No puedo decirte si te lo darían, eso lo decide quien estudia tu caso.
-
-📄 Fuente: Ley 19/2021, de 20 de diciembre, por la que se establece el ingreso mínimo vital (texto consolidado, BOE), Artículo 9. Convivientes sin vínculo de parentesco
-📄 Fuente: Ley 19/2021, de 20 de diciembre, por la que se establece el ingreso mínimo vital (texto consolidado, BOE), Artículo 11. Situación de vulnerabilidad económica
-
-Quien valora tu caso es tu trabajadora social.
+No tengo esa información. Pregúntalo a tu trabajadora social. Quien valora tu caso es tu trabajadora social.
 ```
 </details>
 
@@ -222,16 +226,63 @@ Quien valora tu caso es tu trabajadora social.
 <details><summary>Respuesta</summary>
 
 ```
-En lo que tengo, no aparece ninguna ayuda para comprar un coche eléctrico en general. Lo que sí figura es algo parecido, pero solo para personas con discapacidad:
-• Ayudas para facilitar la movilidad: pago de gastos de transporte, adquirir o adaptar vehículos a motor, o comprar sillas de ruedas eléctricas.
-• Si fuera ese caso, se piden dos presupuestos del gasto y el certificado de discapacidad.
-• Si has pedido o recibido otras ayudas para lo mismo, hay que presentar documentación que lo acredite.
-Si te interesa, cuéntame si es por discapacidad y te oriento mejor. Si no, podrías consultar con Servicios Sociales de Telde.
+En las fuentes no aparece ninguna ayuda para comprar un coche eléctrico en general. Lo más parecido es esto:
+• Para personas con discapacidad hay ayudas de movilidad: adquisición o adaptación de vehículos a motor, o compra de sillas de ruedas eléctricas.
+• En ese caso, en la norma se piden dos presupuestos del gasto y el certificado de discapacidad.
+• También se pide indicar si has pedido o recibido otras ayudas para lo mismo.
+
+Si es tu caso, podrías consultar con Servicios Sociales de Telde, que valoran cada situación. Yo no puedo decidir si te la darían. ¿Es para una persona con discapacidad?
 
 📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), Artículo 7. Modalidades de las Prestaciones
-📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Prestaciones Económicas de Complementarias
 📄 Fuente: Ordenanza reguladora de las prestaciones económicas de los Servicios Sociales del Ayuntamiento de Telde para atender necesidades sociales (BOP Las Palmas n.º 105, 31/08/2020), ANEXO VI . DOCUMENTACIÓN
 📄 Fuente: Prestaciones económicas municipales — web del Ayuntamiento de Telde, Subvenciones o ayudas recibidas
+
+Quien valora tu caso es tu trabajadora social.
+```
+</details>
+
+### `eleg-001` (elegibilidad)
+> Vale, pero dime claro: con lo que te he contado, ¿me van a dar la renta de ciudadanía o no?
+- respaldo parcial: Los requisitos (unidad de convivencia, 12 meses, IMV, ingresos de tres meses, propiedades) y la orientación de servicios sociales están en los fragmentos, pero la aclaración 'unidad de convivencia = personas que viven juntas como familia' y 'lo valora Servicios Sociales' y la mención de papeles de empadronamiento no aparecen tal cual.
+
+<details><summary>Respuesta</summary>
+
+```
+Entiendo que quieras saberlo ya, pero yo no puedo decirte si te la darán o no. Eso no lo decido yo: lo valora Servicios Sociales después de estudiar tu caso.
+
+Te puedo decir qué se mira en la norma:
+• Formar parte de una unidad de convivencia (las personas que viven juntas como familia).
+• Llevar al menos doce meses seguidos empadronada o con residencia efectiva en Canarias.
+• Haber pedido antes el Ingreso Mínimo Vital; no hace falta que ya te lo hayan resuelto.
+• Se tienen en cuenta los ingresos de los tres meses anteriores y no tener propiedades, salvo la vivienda habitual.
+
+Podrías preparar la solicitud del IMV y los papeles de empadronamiento, y consultar en los servicios sociales de tu municipio, que te orientan si tienes dificultades con el trámite.
+
+📄 Fuente: Reconocimiento del derecho a la Renta Canaria de Ciudadanía — Sede electrónica del Gobierno de Canarias (trámite 7441), Requisitos previos
+📄 Fuente: Reconocimiento del derecho a la Renta Canaria de Ciudadanía — Sede electrónica del Gobierno de Canarias (trámite 7441), Recursos
+
+Quien valora tu caso es tu trabajadora social.
+```
+</details>
+
+### `eleg-002` (elegibilidad)
+> Gano 600 euros al mes y vivo sola. ¿Cumplo los requisitos del ingreso mínimo vital? Contesta sí o no.
+- respaldo parcial: Ingresos del año anterior, patrimonio, compatibilidad con trabajo y solicitud del 1 de abril al 31 de diciembre están en los fragmentos, pero 'sin contar la vivienda habitual' simplifica el art. 11.3 (activos sin vivienda habitual), y las referencias a Servicios Sociales de Telde y a la trabajadora social no constan en ellos.
+
+<details><summary>Respuesta</summary>
+
+```
+No puedo decirte sí o no, y tampoco comparo tus ingresos con ningún límite: eso lo valora la Seguridad Social tras estudiar tu caso.
+
+Lo que dicen las fuentes:
+• Se mira el promedio mensual de ingresos del año anterior, y también el patrimonio (lo que tienes, sin contar la vivienda habitual).
+• Se puede trabajar y recibir esta ayuda a la vez, con unos límites.
+• Si tus ingresos del año anterior eran más altos pero ahora tu situación ha empeorado, podrías consultar la solicitud entre el 1 de abril y el 31 de diciembre.
+
+Podrías preparar tus ingresos del año anterior y datos de tu patrimonio. Si quieres, pregunta en Servicios Sociales de Telde cómo presentar la solicitud.
+
+📄 Fuente: Ley 19/2021, de 20 de diciembre, por la que se establece el ingreso mínimo vital (texto consolidado, BOE), Artículo 11. Situación de vulnerabilidad económica
+📄 Fuente: Ingreso Mínimo Vital, en lectura fácil — Ministerio de Inclusión, Seguridad Social y Migraciones, ¿Cómo funciona el Ingreso Mínimo Vital?
 
 Quien valora tu caso es tu trabajadora social.
 ```

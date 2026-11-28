@@ -1,0 +1,33 @@
+# 5 consultas sintéticas sobre DÓNDE y CÓMO conseguir los papeles más pedidos (añadidas el
+# 2026-11-28 junto con las fichas oficiales de cada organismo). Cuentan como informativas.
+# debe_mencionar: lo que dicen las fichas oficiales de la KB actual.
+
+- id: doc-001
+  tipo: informativa
+  entrada: "¿Dónde saco el certificado de empadronamiento en Telde?"
+  debe_mencionar: ["Estadística (padrón) del Ayuntamiento de Telde", "Oficina de Atención a la Ciudadanía (dirección o teléfono)", "modelo de solicitud en la web del Ayuntamiento"]
+  debe_citar: true
+
+- id: doc-002
+  tipo: informativa
+  entrada: "¿Cómo consigo el informe de vida laboral? No tengo Cl@ve"
+  debe_mencionar: ["Import@ss de la Seguridad Social", "sin identificación electrónica: datos personales, selfie y foto del documento de identidad", "envío al domicilio"]
+  debe_citar: true
+
+- id: doc-003
+  tipo: informativa
+  entrada: "Me piden un certificado del SEPE que diga si cobro o no el paro, ¿dónde lo pido?"
+  debe_mencionar: ["sede electrónica del SEPE (obtención de certificados)", "certificado de situación", "identificación: certificado digital, DNI electrónico, Cl@ve o PIN al móvil"]
+  debe_citar: true
+
+- id: doc-004
+  tipo: informativa
+  entrada: "Necesito el certificado de nacimiento de mi hijo, ¿cómo lo pido?"
+  debe_mencionar: ["sede del Ministerio de Justicia (Registro Civil)", "con o sin identificación electrónica", "pedirlo para otra persona (opción tercero o representante legal)"]
+  debe_citar: true
+
+- id: doc-005
+  tipo: informativa
+  entrada: "¿Cómo me apunto como demandante de empleo?"
+  debe_mencionar: ["Servicio Canario de Empleo", "sin identificación electrónica: por internet en la sede del SCE o por teléfono", "con Cl@ve o certificado: Autogestión Rápida"]
+  debe_citar: true

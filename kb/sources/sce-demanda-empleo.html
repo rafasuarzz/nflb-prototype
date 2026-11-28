@@ -1,0 +1,1160 @@
+
+
+
+
+
+
+
+	
+		
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Detalle Buscador</title>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+
+
+
+
+
+
+
+
+
+<!-- Metadatos open graph-->
+
+
+
+
+
+
+<!-- Metas automaticos -->
+
+
+<meta http-equiv="imagetoolbar" content="no" />
+<meta name="revisit-after" content="7 days"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		
+
+<link href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/imprime.css"  rel="stylesheet" type="text/css" media="print" />
+<script type="text/javascript">
+	//Carga dinamica de css dependiendo de si se accede a traves de http o https
+	//no se pueden referenciar de forma relativa porque desde el offline del ade
+	//la ruta empieza por opencms. y los css son externos.
+	(function() {
+		
+		var entornoPRE = document.location.origin.includes("pre");
+		
+		var prefix = document.location.protocol + (entornoPRE? "//www-pre" : "//www")+".gobiernodecanarias.org/gcc/";
+		var estilos = document.createElement("link"); estilos.type = "text/css"; estilos.rel = "stylesheet"; estilos.media="screen";
+		estilos.href = prefix + "css/estilos.css";
+		var voz = document.createElement("link"); voz.type = "text/css"; voz.rel = "stylesheet"; voz.media="aural";
+		voz.href = prefix + "css/voz.css";
+		var favicon = document.createElement("link"); favicon.rel = "shortcut icon";
+		favicon.href = prefix + "img/favicon.ico";
+		var especifico = document.createElement("link"); especifico.type = "text/css"; especifico.rel = "stylesheet"; especifico.media="screen";
+		especifico.href = prefix + "css/especifico.css";
+		var s = document.getElementsByTagName("link")[0];
+		s.parentNode.insertBefore(favicon, s);
+		s.parentNode.insertBefore(especifico, s);
+		s.parentNode.insertBefore(voz, s);
+		s.parentNode.insertBefore(estilos, s);
+	})();
+</script>
+<link href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/assets/jquery-ui/jquery-ui.css"  rel="stylesheet" type="text/css" media="screen" />
+
+
+
+
+
+
+
+	<link href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/my_readspeaker.css"  rel="stylesheet" type="text/css" media="screen" />
+	<link href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/animatedborder.css"  rel="stylesheet" type="text/css" media="screen" />	
+
+<!-- DARK MODE -->
+
+
+
+		
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/bootstrap.min.css" />
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/fontawesome5.1.1.css">
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/main_modernizacion.css" />
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/mcs-noticias-eventos/mcs-noticias-eventos.css" />
+
+
+
+
+
+<style>
+	@font-face {
+	  font-family: 'Open Sans';
+	  src: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/fonts/OpenSans.woff) format('woff');
+	}
+	@font-face {
+	  font-family: 'Open Sans Semibold';
+	  src: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/fonts/OpenSans-Semibold.woff) format('woff');
+	}
+	@font-face {
+	  font-family: 'Open Sans Bold';
+	  src: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/fonts/OpenSans-Bold.woff) format('woff');
+	}
+	@font-face {
+	  font-family: 'Open Sans Extrabold';
+	  src: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/fonts/OpenSans-ExtraBold.woff) format('woff');
+	}
+</style>
+		
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/js/jquery.min.js"></script>
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/assets/jquery-ui/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/assets/jquery-ui/jquery-ui-datepicker-es.js"></script>
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/assets/jquery-ui/jquery-ui-autocomplete_modernizacion.js"></script>
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/js/uweb-expand-collapse.min.js"></script>
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/js/jquery-maskedinput.min.js"></script>
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/js/jquery.cycle.all.min.js"></script>
+<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/js/fitit.js"></script>
+
+
+
+
+	<script type="text/javascript" src="https://www--gobiernodecanarias--org.insuit.net/i4tservice/insuit-app.js"></script>
+
+
+
+
+
+
+
+	<script type="text/javascript">/* Matomo */ var _paq = (window._paq = window._paq || []); /* tracker methods like "setCustomDimension" should be called before "trackPageView" */ _paq.push(   ["trackPageView"] ); _paq.push(["enableLinkTracking"]); (function () {   var u =     "https://www.gobiernodecanarias.org/aplicaciones/analizadortraficoweb/";   _paq.push(["setTrackerUrl", u + "matomo.php"]);   _paq.push(["setSiteId", "16"]);   var d = document,     g = d.createElement("script"),     s = d.getElementsByTagName("script")[0];   g.async = true;   g.src = u + "matomo.js";   s.parentNode.insertBefore(g, s); })(); /* https://clarity.microsoft.com/ */ (function (c, l, a, r, i, t, y) {   c[a] =     c[a] ||     function () {       (c[a].q = c[a].q || []).push(arguments);     };   t = l.createElement(r);   t.async = 1;   t.src = "https://www.clarity.ms/tag/" + i;   y = l.getElementsByTagName(r)[0];   y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", "i9xuurclck");</script>
+
+
+
+
+
+
+
+
+		
+		
+<script src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/js/mcs-cabecera/mcs-cabecera.js"></script>
+<script src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/js/tipo_bloque_basico.js"></script>
+		
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/css/mcs-pie/mcs-pie.css" type="text/css" />
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/css/mcs-cabecera/mcs-cabecera.css" type="text/css" />
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/css/tipo_redes_sociales.css" type="text/css" />
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/css/tipo_bloque_basico.css" type="text/css" />
+<link rel="stylesheet" href="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/css/tipo_bloque_basico_modernizacion.css" type="text/css" />
+		
+		
+	</head>
+	<body id="body_modernizacion" class="  ">
+		
+<style id="antiClickjacking">body{display:none !important;}</style>
+<script type="text/javascript">
+	if (self === top) {
+		var antiClickjacking = document.getElementById("antiClickjacking");
+		antiClickjacking.parentNode.removeChild(antiClickjacking);
+	} else {
+		top.location = self.location;
+	}
+</script>
+		<div id="SITE_CONTAINER">
+			<header  id="headercontainer" >
+
+
+
+
+
+
+	
+		<div id="0c155366-16f7-11ec-886b-0050569eeaff" class="contenedor contenedor-cabecera">
+		<div class="enlace-superior">
+					<div class=" cont">
+						<a href="#leftcontainer">Ir a contenido principal</a>
+					</div>
+				</div>
+				<div id="cabecera_modernizacion" class="container cabecera">
+				<div class="col-sm-9 col-xs-11">
+						<div class="row">
+							<div class="site-branding">
+								<a href="/empleo/sce/principal/index.html" target="_blank" accesskey="" title="Logotipo Servicio Canario de Empleo" aria-label="Logotipo Servicio Canario de Empleo" ><h2 ><img style="vertical-align:middle" src="/cmsgob1/export/sites/empleo/sce/principal/galeria/contenidos/informacion_institucional/logo_sce.jpg" alt="SCE"/></h2>
+												</a></div>
+						</div>
+					</div>
+					<div class="site-branding-fixed">
+						<a href="https://www.gobiernodecanarias.org/" target="_blank" title="Gobierno de Canarias" alt="Gobierno de Canarias">
+								<img class="logo-blanco" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/css/mcs-cabecera/images/gobcan-blanco.svg" alt="Gobierno de Canarias" title="Gobierno de Canarias">
+							</a>
+						</div>
+					<div class="navbar-icons visible-sm visible-xs" style="display: none">
+						<i id="openMenu" role="button" class="fas fa-bars" title="Abrir men&uacute;"></i>
+					</div>
+					<div class=" search visible-lg visible-md">
+						<form class="buscador" id="frm_search" method="GET" action='/empleo/sce/principal/buscador_contenidos/index.html'>
+
+								<input type="hidden" name="fbt" value="false" />
+								<input type="image" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/css/mcs-cabecera/images/search.svg" title="Buscar" />
+							</form>
+
+						</div>
+					<nav class="site-navigation">
+						<div class="navbar-icons visible-sm visible-xs" style="display: none">
+							<i id="closeMenu" class="fas fa-times" title="Cerrar men&uacute;"></i>
+						</div>
+						<div class="menu-primary-navigation-container">
+							<div class="visible-sm visible-xs" style="display: none">
+								<img height="78" width="46" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/css/mcs-cabecera/images/gobcan-escudo-blanco.svg" title="Gobierno de Canarias" alt="Gobierno de Canarias" />
+								<form class="buscador_resp" method="GET" action='/empleo/sce/principal/buscador_contenidos/index.html'>
+										<input type="hidden" name="fbt" value="false" />
+										<input type="text" name='Title_prop' placeholder="buscar..." style="background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/css/mcs-cabecera/images/search.svg)">
+									</form>
+								</div>
+							<ul id="menu-primary-navigation" class=" nav-menu">
+								<li class=" menu-item ">
+											<a href="/empleo/sce/principal/index.html" title="INICIO" accesskey="" target="">INICIO</a>
+										</li>
+									<li class=" menu-item ">
+											<a href="/empleo/sce/principal/areas_tematicas/index.html" title="TEMAS Y SERVICIOS" accesskey="" target="">TEMAS Y SERVICIOS</a>
+										</li>
+									<li class=" menu-item ">
+											<a href="/empleo/sce/transparencia/index.html" title="TRANSPARENCIA" accesskey="" target="">TRANSPARENCIA</a>
+										</li>
+									<li class=" menu-item ">
+											<a href="/empleo/sce/principal/informacion_y_contacto/index.html" title="INFORMACIÓN Y CONTACTO" accesskey="" target="">INFORMACIÓN Y CONTACTO</a>
+										</li>
+									<li class=" menu-item ">
+											<a href="https://sede.gobiernodecanarias.org/sede/" title="Sede electrónica del SCE" accesskey="" target="">SEDE ELECTRÓNICA</a>
+										</li>
+									<li class=" menu-item ">
+											<a href="https://sede.gobiernodecanarias.org/sede/destacados_menu_home/tablon_anuncios" title="Tablón de anuncios de la sede electrónica del SCE" accesskey="" target="">TABLÓN DE ANUNCIOS</a>
+										</li>
+									<div class="clearboth"></div>
+								<div class="rrss-ham visible-sm visible-xs" style="display: none">
+									<a href="https://www.gobiernodecanarias.org/redessociales/" target="_blank" title="Redes Sociales del Gobierno de Canarias">
+										<img src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/css/mcs-cabecera/images/redes-sociales.svg" title="Redes Sociales del Gobierno de Canarias" alt="Redes Sociales del Gobierno de Canarias"  />
+									</a>
+								</div>
+							</ul>
+						</div>
+					</nav>
+					<div class="clearboth">&nbsp;</div>
+				</div>
+			</div>
+
+	
+	
+</header>
+			<div class=" read-superior"> 
+				<div class=" read container">
+					
+
+
+	<script type="text/javascript" src="//f1-eu.readspeaker.com/script/7294/webReader/webReader.js?pids=wr&dload=DocReader.AutoAdd"></script>
+	<script type="text/javascript" src="//media.readspeaker.com/scripts/formreader/fr.js"></script>
+	<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/js/jquery.animatedborder.js"></script>
+	<script type="text/javascript" src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/js/my_readspeaker.js"></script>
+	
+	<div id="rs_banner">
+		<div id="repro_readspeaker">
+			<div id="readspeaker_button" class="rs_skip rsbtn rs_preserve">
+				<a rel="nofollow" class="rsbtn_play" accesskey="L" title="Escucha esta p&aacute;gina utilizando ReadSpeaker webReader" href="">
+					<span class="rsbtn_left rsimg rspart"><span class="rsbtn_text"><span>Escuchar</span></span></span>
+					<span class="rsbtn_right rsimg rsplay rspart"></span>
+				</a>
+			</div>
+		</div>
+		<div style="clear: left"></div>
+	</div>
+
+					<!-- DARK MODE -->
+					<div class="formDarkMode">
+						
+						
+					</div>
+					
+					
+					<div  id="redessocialescontainer" >
+
+
+
+
+
+	<div class="redes_sociales_div">
+		
+            
+            
+            
+				
+					
+					
+					
+					<a href="https://twitter.com/SCEmpleo/status/1447517342401847302" title="Canal de X" target="_blank">
+							<img
+								src="/gcc/img/iconos/twitter.svg"
+								title="Canal de X"
+								alt="Canal de X" >
+					</a>
+				
+					
+					
+					
+					<a href="https://es-es.facebook.com/people/Servicio-Canario-de-Empleo/100057269597415/" title="Canal de Facebook" target="_blank">
+							<img
+								src="/gcc/img/iconos/facebook.svg"
+								title="Canal de Facebook"
+								alt="Canal de Facebook" >
+					</a>
+				
+					
+					
+					
+					<a href="https://www.youtube.com/user/SCEmpleo" title="Canal de Youtube" target="_blank">
+							<img
+								src="/gcc/img/iconos/youtube.svg"
+								title="Canal de Youtube"
+								alt="Canal de Youtube" >
+					</a>
+				
+					
+					
+					
+					<a href="https://www.linkedin.com/company/servicio-canario-de-empleo/?originalSubdomain=es" title="Canal de Linkedin" target="_blank">
+							<img
+								src="/gcc/img/iconos/linkedin.svg"
+								title="Canal de Linkedin"
+								alt="Canal de Linkedin" >
+					</a>
+				
+			
+        
+	</div>
+
+</div>
+					<div  id="bannercontainer" ></div>
+				</div>
+
+			</div>
+				
+			<div  id="precontainer" ></div>
+			
+			
+				
+				
+				
+				
+				<div class="miga-pan">
+					<div class="container">
+						<ul>
+							
+								
+								
+									
+								
+								
+								
+								
+							
+								
+								
+									
+								
+								
+								
+								
+							
+								
+								
+								
+								
+								
+									
+										<li class="">&nbsp;>&nbsp;</li>
+									
+									
+									
+										<li class=""><a href="/empleo/sce/">SCE</a></li>
+									
+								
+							
+								
+								
+								
+								
+								
+									
+										<li class="">&nbsp;>&nbsp;</li>
+									
+									
+									
+										<li class=""><a href="/empleo/sce/principal/">Inicio</a></li>
+									
+								
+							
+								
+								
+								
+								
+								
+									
+										<li class="mt3">&nbsp;>&nbsp;</li>
+									
+									
+									
+										<li class="mt3"><a href="/empleo/sce/principal/buscador_contenidos/">Buscador de contenidos</a></li>
+									
+								
+							
+								
+								
+								
+								
+								
+									
+										<li class="mt3">&nbsp;>&nbsp;</li>
+									
+									
+									
+										<li class="mt3"><a href="/empleo/sce/principal/buscador_contenidos/detalle/">Detalle Buscador</a></li>
+									
+								
+							
+						</ul>
+					</div>		
+				</div>
+			
+			<div  id="leftcontainer" ></div>
+			<center  id="centercontainer" >
+
+
+
+
+
+
+	
+		
+
+
+
+
+
+	
+	
+	<div id="4b606973-3360-11ed-b5ef-0050569eeaff" class=" bloque_basico_modernizacion">
+		
+				
+				
+				
+					 
+					<style>
+						.icono-social.vimeo {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/vimeo.png);
+						}
+						.icono-social.issuu {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/issuu.png);
+						}
+						.icono-social.slideshare {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/slideshare.png);
+						}
+						.icono-social.blogger {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/blogger.png);
+						}
+						.icono-social.flickr {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/flickr.png);
+						}
+						.icono-social.instagram {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/instagram.png);
+						}
+						.icono-social.linkedin {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/linked-in.png);
+						}
+						.icono-social.youtube {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/youtube.png);
+						}
+						.icono-social.twitter {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/x.svg);
+						}
+						.icono-social.facebook {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/images/redes/facebook.png);
+						}
+						.enlace-con-icono.documento h4 a:not(.rspkr_dr_link):before,
+						.enlace-con-icono.documento h5 a:not(.rspkr_dr_link):before {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/imagenes/bloque_basico/documento_nuevo.png);
+						}
+						.enlace-con-icono.audio h4 a:not(.rspkr_dr_link):before,
+						.enlace-con-icono.audio h5 a:not(.rspkr_dr_link):before {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/imagenes/bloque_basico/audio_nuevo.png);
+						}
+						.enlace-con-icono.video h4 a:not(.rspkr_dr_link):before,
+						.enlace-con-icono.video h5 a:not(.rspkr_dr_link):before {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/imagenes/bloque_basico/video_nuevo.png);
+						}
+						.enlace-con-icono.enlace h4 a:not(.rspkr_dr_link):before,
+						.enlace-con-icono.enlace h5 a:not(.rspkr_dr_link):before {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/imagenes/bloque_basico/enlace_nuevo.png);
+						}
+						.enlace-con-icono.foto h4 a:not(.rspkr_dr_link):before,
+						.enlace-con-icono.foto h5 a:not(.rspkr_dr_link):before {
+							background-image: url(/cmsgob1/export/system/modules/es.gobcan.portal.tipo.bloque_basico/resources/imagenes/bloque_basico/foto.gif);
+						}
+					</style>
+					<script>
+						var arrowDown = "/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/imagenes/flecha_dropdown.png";
+						var arrowUp = "/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/imagenes/flecha_up.png";
+						var arrowUpBlack = "/cmsgob1/export/system/modules/es.gobcan.portal.tipo.elementos/resources/imagenes/flecha_up_black.png";
+					</script>
+					
+						<div class="container">
+							
+							
+								<h2 class=" titulo-modernizacion">
+							
+								<span>Cómo contactar con el Servicio Canario de Empleo para realizar un trámite</span>
+								<span style="padding-right:5px; vertical-align: text-bottom; float: right;">
+									
+								</span>
+							</h2>
+						</div>
+					
+
+					<div class="contenido">
+						 
+						<div class="bloque">
+							
+							
+
+							
+								<div class=" ">
+									<div class="container">
+										
+										
+										
+										
+										
+										<div id="4b606973-3360-11ed-b5ef-0050569eeaff.1" class=" apartado contenido-desplegable  " style="">
+											
+												<div class="texto-rico-basico">
+													<span>
+														<div><span style="color: #000000; font-family: Arial, Helvetica, sans-serif; font-size: 10.8px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: #ffffff; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">1 de junio de 2020</span></div>
+<div>&nbsp;</div>
+<div>
+<div><span style="font-size: 10pt;">Los canales por los que podrá recibir atención a los Servicios/Recursos del Servicio Canario de Empleo (SCE) son los siguientes:</span></div>
+<br />
+<div><span style="font-size: 10pt;">SERVICIOS del SCE a la CIUDADANÍA:</span></div>
+<div>&nbsp;</div>
+<br />
+<div><span style="font-size: 10pt;">1.&nbsp;Inscripción&nbsp;como demandante de empleo:</span></div>
+<div>&nbsp;</div>
+<div>&nbsp;</div>
+<div><span style="font-size: 10pt;">Si NO dispone de Certificado Digital, Cl@ave PIN o Permanente, DNI electrónico, con:</span><br />
+<ul>
+<li><span style="font-size: 10pt;">CITA PREVIA:&nbsp;</span></li>
+</ul>
+</div>
+<div>
+<ol>
+<li><span style="font-size: 10pt;">On Line&nbsp;, obtenida a través de la página web (sede electrónica) del SCE, (<a title="" href="https://sede.gobcan.es/empleo/sce/cita_previa">ACCEDA AQUÍ</a>)</span></li>
+<li><span style="font-size: 10pt;">Telefónica&nbsp;<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/cita_previa">enlace aquí</a></span></li>
+</ol>
+<div><span style="font-size: 10pt;">INFORMACIÓN SERVICIO CITA PREVIA&nbsp;(<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/cita_previa">ACCEDA AQUÍ</a>)</span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<span style="font-size: 10pt;">&nbsp;Si Dispone de Certificado Digital, Cl@ave PIN o Permanente, DNI electrónico:</span></div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Telemáticamente:&nbsp;con el servicio de "&nbsp;Autogestión Rápida", Sede Electrónica SCE, inscripción y modificación de la demanda&nbsp; (<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/demanda_empleo/autogestion_rapida">ACCEDA AQUÍ</a>). En el menor plazo de tiempo posible la Oficina de Empleo contactará telefónicamente con Vd. para concertar una cita de atención presencial.</span></li>
+</ul>
+</div>
+<br /><br />
+<div><span style="font-size: 10pt;">2.&nbsp;Modificación de datos&nbsp;de la demanda de empleo:</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Mediante los caracteres del DARDE, a través de la página web, Sede Electrónica del SCE, accediendo al&nbsp;“Servicio de Autogestión Rápida&nbsp;de los datos de la inscripción de la demanda&nbsp;sin certificado digital”&nbsp;(<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/demanda_empleo/autogestion_rapida">ACCEDA AQUÍ</a>). En el menor plazo de tiempo posible la Oficina de Empleo contactará telefónicamente con Vd. para concertar una cita de atención presencial.</span></li>
+</ul>
+<ul>
+<li><span style="font-size: 10pt;">Si dispone de DNI electrónico, Certificado Digital, Cl@ve PIN o Clave Permanente,&nbsp;también a través de la página web, Sede Electrónica del SCE, accediendo al servicio de&nbsp;“Autogestión Rápida&nbsp;de la Inscripción y Modificación de la Demanda&nbsp;con certificado digital”&nbsp;(<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/demanda_empleo/autogestion_rapida">ACCEDA AQUÍ</a>). En el menor plazo de tiempo posible la Oficina de Empleo contactará telefónicamente con Vd. para concertar una cita de atención presencial.</span></li>
+</ul>
+</div>
+<br />
+<div><span style="font-size: 10pt;">3. Servicio de&nbsp;obtención de Informes&nbsp;sobre inscripción, períodos de inscripción y situación laboral y administrativa de la demanda...:</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Mediante los caracteres del DARDE, a través de la página web y App del SCE (sede electrónica), accediendo al Servicio&nbsp;“Informes sin Certificado Digital”&nbsp;(<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/informes">ACCEDA AQUÍ</a>).&nbsp;</span></li>
+</ul>
+<ul>
+<li><span style="font-size: 10pt;">Si se dispone de DNI electrónico, Certificado Digital, Cl@ve PIN o Clave Permanente,&nbsp;también a través de la página web (sede electrónica) del SCE, accediendo al Servicio&nbsp;“Informes con Certificado Digital”&nbsp;(<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/informes">ACCEDA AQUÍ</a>).</span></li>
+</ul>
+</div>
+<br />
+<div><span style="font-size: 10pt;">4.&nbsp;Renovación de demanda de empleo “DARDE”&nbsp; Documento de Acreditación de Renovación de la Demanda de Empleo: (<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce/noticias/contenidos_noticias_f_tramites_ooee_fin_estado_alarma">ACCEDA AQUÍ</a>)</span></div>
+<div><br /><span style="font-size: 10pt;">&nbsp;</span></div>
+<span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp;</span><br />
+<div><span style="font-size: 10pt;">5.&nbsp;Realización de su CV&nbsp;(Currículum Vitae) - Servicio “Crea tu CV”, (<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce/contenido_web_estatico/contenidos_web_sce_empleo_crea_tu_cv">ACCEDA AQUÍ</a>)</span></div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp;&nbsp;</span></div>
+<div><span style="font-size: 10pt;">6.&nbsp;Programa “Retorno del Talento”, (<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce/contenido_web_estatico/el_sce_sede_electronica_servicios_retorno_del_talento">ACCEDA AQUÍ</a>)</span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<div><span style="font-size: 10pt;">7.&nbsp;Preinscripción a CURSOS, (<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce/contenido_web_estatico/contenidos_web_sce_formacion_cursos_formacion_personas_prioritariamente_desempleadas">ACCEDA AQUÍ</a>)</span></div>
+<br />
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp;&nbsp;</span></div>
+<div><span style="font-size: 10pt;">8. Servicio a personas solicitantes de&nbsp;Orientación Laboral:</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Desde nuestra Red de Orientación, podrá recibir nuestra información y acompañamiento para la mejora de su empleabilidad, contacte a través de nuestra Red de Entidades Colaboradoras, consulte las mismas en el siguiente enlace (<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/temas/orientacion_para_el_empleo">ACCEDA AQUÍ</a>).</span></li>
+</ul>
+</div>
+<br />
+<div><span style="font-size: 10pt;">9. Acceso a&nbsp;Ofertas de Empleo&nbsp;del SCE:</span></div>
+<div>&nbsp;</div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp;&nbsp;1.-&nbsp; Si&nbsp; deseo conocer la ofertas de empleo del SCE, ¿Cómo lo hago?</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Accede a la página web y App del SCE- ofertas on-line. (<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce/servicios/ofertas">ACCEDE AQUÍ</a>).</span></li>
+</ul>
+</div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp;&nbsp;</span></div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp;&nbsp;2.- Tras la consultas de ofertas empleo del SCE, encuentro una oferta para la que reúno los requisitos y deseo inscribirme en esa oferta de empleo on-line&nbsp; para que se valore mi currículum para dicho puesto, ¿Cómo lo hago?-</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Pincha concretamente&nbsp; sobre la oferta que te interesa, podrás proponerte en contacto a través de las vías que se recogen a pie de página de la oferta de empleo (la misma forma en todas las ofertas de empleo).</span></li>
+</ul>
+</div>
+<br />
+<div><span style="font-size: 10pt;">&nbsp; &nbsp;&nbsp;&nbsp; 3.- Si deseo consultar a cuántas ofertas de empleo me he propuesto, ¿Dónde puedo consultarlo?.&nbsp;</span></div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">El la página del SCE , en el siguiente enlace (<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/desempleados/inscripcion_ofertas">ACCEDE AQUÍ</a>).&nbsp; &nbsp; &nbsp;&nbsp;</span></li>
+</ul>
+</div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp;&nbsp;</span></div>
+<div><span style="font-size: 10pt;">10. Información sobre&nbsp;trabajo en Europa&nbsp;con el Servicio&nbsp;EURES&nbsp;CANARIAS:</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Me quiero ir de España a&nbsp;trabajar en otro país del Espacio Económico Europeo&nbsp;y quiero informarte sobre sus&nbsp;ofertas de empleo, información sobre sus condiciones de vida y trabajo, planes de movilidad etc. ¿Cómo puede consultarlo?</span></li>
+</ul>
+</div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp; Estableciendo contacto con servicio de Eures- Canarias: (<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/contenido_web_estatico/contenidos_web_sce_empleo_EURES_servicio_canario_de_empleo">ACCEDA AQUÍ</a>).</span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<br /><br />
+<div>&nbsp;</div>
+<div><span style="font-size: 10pt;">SERVICIOS del SCE a EMPRESAS:</span></div>
+<div>&nbsp;</div>
+<div>&nbsp;</div>
+<div><span style="font-size: 10pt;">1.- Si deseo buscar Personal para mi empresa, ¿cómo lo hago?</span></div>
+<div>&nbsp;</div>
+<div><span style="font-size: 10pt;">Presentando una oferta de empleo por alguno de estos medios:</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">On-line:&nbsp;cumplimentar el formulario y enviar.(<a title="" href="http://www3.gobiernodecanarias.org/empleo/portal/web/sce/sede_electronica/empresas/presentacion_online_ofertas">ACCEDA AQUÍ</a>)</span></li>
+</ul>
+<ul>
+<li><span style="font-size: 10pt;">Enviando formulario de oferta&nbsp;Formulario de Presentación de Ofertas de Empleo&nbsp; por la sede electrónica del SCE.</span></li>
+</ul>
+</div>
+<br />
+<div><span style="font-size: 10pt;">2.-&nbsp;Sí quiero establecer contacto previo con el servicio de intermediación y colocación, antes de presentar la oferta en asuntos relacionados con la intermediación laboral.</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Enviando un correo electrónico&nbsp;a la siguiente dirección:&nbsp;&nbsp;</span></li>
+</ul>
+</div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<a title="" href="mailto:intermedia.sce@gobiernodecanarias.org">intermedia.sce@gobiernodecanarias.org</a></span></div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Indicando en el&nbsp;Asunto:&nbsp;nombre empresa y cif (seguido de la palabra&nbsp; consulta,&nbsp; )</span></div>
+<br />
+<div><span style="font-size: 10pt;">3.- Si necesito información sobre el registro de contratos, modalidades de contratación, incentivos a empresa. ¿Qué puedo hacer?.</span></div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Contactando con la&nbsp;Unidad de información empresas&nbsp;(<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce/contenido_web_estatico/contenidos_web_sce_empleo_unidad_informacion_empresario">ACCEDA AQUÍ</a>)</span></li>
+</ul>
+</div>
+<div>&nbsp;</div>
+<div><span style="font-size: 10pt;">4.- Tengo interés en contratar personal del espacio económico Europeo para trabajar en mi empresa.&nbsp; ¿Cómo puedo hacer para asesorarme y poner en marcha los procedimientos de búsqueda de personas candidatas?.</span></div>
+<div>&nbsp;</div>
+<div>
+<ul>
+<li><span style="font-size: 10pt;">Contactando con el Servicio de Intermediación&nbsp; Eures- Canarias:&nbsp;</span></li>
+</ul>
+</div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;<a title="" href="mailto:eures-palmas.bellon@sepe.es">eures-palmas.bellon@sepe.es</a></span></div>
+<div><span style="font-size: 10pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a title="" href="mailto:eures-tenerife.hamilton@sepe.es">eures-tenerife.hamilton@sepe.es</a></span></div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;<a title="" href="mailto:eures-tenerife.matin@sepe.es">eures-tenerife.martin@sepe.es</a></span></div>
+<div><span style="font-size: 10pt;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<a title="" href="https://www.facebook.com/Eures.SCE.Gobcan">https://www.facebook.com/Eures.SCE.Gobcan.</a></span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<div>
+<div><span style="font-size: 10pt;">&nbsp;</span></div>
+<div><span style="font-size: 10pt;">Para otros Servicios/Recursos distintos a los mencionados anteriormente, por favor, consulte nuestra página web:&nbsp;(<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce">ACCEDA AQUÍ</a>)</span></div>
+<div>&nbsp;</div>
+<div>&nbsp;</div>
+<div><span style="font-size: 10pt;">Datos de CONTACTO distintas áreas y Registros&nbsp;(<a title="" href="https://www3.gobiernodecanarias.org/empleo/portal/web/sce/utilidades/contacto">ACCEDA AQUÍ</a>)</span></div>
+</div>
+</div>
+<div>&nbsp;</div>
+													</span>
+													
+												</div>
+											
+											
+											
+
+											
+
+											
+										</div>
+										<div style="clear:both"></div>
+									</div>
+								</div>
+							
+							
+						</div>
+					</div>
+					<div style="clear:both"></div>
+					<script>
+						var goToDiv = window.location.hash;
+						if (goToDiv !== undefined) {
+							goToDiv = goToDiv.split(".");
+							var expandBlock = goToDiv[0];
+							for (i = 1; i < goToDiv.length; i++) {
+								expandBlock += "\\." + goToDiv[i];
+								if ($(expandBlock + "_a")[0] !== undefined) {
+									$(expandBlock + "_a")[0].click();
+								}
+							}
+						}
+					</script>
+		
+			
+        	
+	</div>
+
+	
+	
+</center>
+			<div  id="rightcontainer" ></div>
+			<div  id="subfootercontainer" ></div>	
+			<div class="clase1">	
+				<div  id="redessocialescontainer1" ></div>	
+			</div>
+			<div id="fechaactual" role="contentinfo" aria-label="Fecha de &uacute;ltima actualizaci&oacute;n">
+				
+				
+			</div>
+			<footer  id="footercontainer" >
+
+
+
+
+
+
+	
+		<div id="bd96436e-16f6-11ec-886b-0050569eeaff" class=" contenedor contenedor-pie">
+		<div class="columnas-pie">
+						<div class="container">
+							<div class="row">
+								<div class="col-md-4">
+										<h2 class=" titulo-modernizacion">Nuestra Organización</h2>
+										<ul>
+											<li>
+																<a href="/empleo/sce/principal/index.html" accesskey="" target="" title="Inicio">Inicio</a>
+															</li>
+														<li>
+																<a href="/empleo/sce/principal/areas_tematicas/todos_los_temas.html" accesskey="" target="" title="Temas y Servicios">Temas y Servicios</a>
+															</li>
+														<li>
+																<a href="/empleo/sce/transparencia/index.html" accesskey="" target="" title="Transparencia">Transparencia</a>
+															</li>
+														<li>
+																<a href="https://sede.gobiernodecanarias.org/sede/" accesskey="" target="_blank" title="Sede Electrónica">Sede Electrónica</a>
+															</li>
+														<li>
+																<a href="https://sede.gobiernodecanarias.org/sede/destacados_menu_home/tablon_anuncios" accesskey="" target="" title="Tablón de Anuncios">Tablón de Anuncios</a>
+															</li>
+														</ul>
+									</div>
+								<div class="col-md-4">
+										<h2 class=" titulo-modernizacion">Otros Portales de interés</h2>
+										<ul>
+											<li>
+																<a href="https://www.gobiernodecanarias.org/empleo/sce/principal/servicios_ciudadania/activa_joven_canarias/landing_page_ajc.html" accesskey="" target="_blank" title="Activa Joven Canarias">Activa Joven Canarias</a>
+															</li>
+														<li>
+																<a href="https://www.gobiernodecanarias.org/empleo/sce/otp/index.html" accesskey="" target="_blank" title="Oficina Técnica de Proyecto">Oficina Técnica de Proyecto</a>
+															</li>
+														<li>
+																<a href="https://obecan.es/" accesskey="" target="" title="Observatorio Canario de Empleo">Observatorio Canario de Empleo</a>
+															</li>
+														</ul>
+									</div>
+								<div class="col-md-4">
+										<h2 class=" titulo-modernizacion">Contacto y Ayuda</h2>
+										<ul>
+											<li>
+																<a href="/empleo/sce/principal/informacion_y_contacto/index.html" accesskey="" target="" title="Información y Contacto Servicio Canario de Empleo">Información y Contacto Servicio Canario de Empleo</a>
+															</li>
+														<li>
+																<a href="https://www.gobiernodecanarias.org/012/" accesskey="" target="_blank" title="Servicio de Atención Telefónica 012">Servicio de Atención Telefónica 012</a>
+															</li>
+														<li>
+																<a href="/empleo/sce/principal/guia_bienvenida_sce.html" accesskey="" target="" title="Navega por el Servicio Canario de Empleo">Navega por el Servicio Canario de Empleo</a>
+															</li>
+														<li>
+																<a href="/empleo/sce/principal/mapa_web/index.html" accesskey="" target="" title="Mapa Web">Mapa Web </a>
+															</li>
+														<li>
+																<a href="/empleo/sce/principal/accesibilidad/index.html" accesskey="" target="" title="Accesibilidad">Accesibilidad</a>
+															</li>
+														</ul>
+									</div>
+								</div>
+						</div>
+					</div>
+				<div class=" portal_tipo_logos_footer container">
+					<div class="portal_tipo_logos_footer_row1">
+						<div>
+						<img src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/images/CA.png" alt="Canarias avanza con Europa" title="Canarias avanza con Europa" >
+						</div>
+						<div>
+						<img src="https://www.gobiernodecanarias.org/gcc/img/logos/logo.svg" alt="Gobierno de Canarias" title="Gobierno de Canarias" >
+						</div>
+					</div>
+					<div class="portal_tipo_logos_footer_row2">
+						<div>
+						<img src="/cmsgob1/export/system/modules/es.gobcan.portal.tipo/resources/images/UE.png" alt="Uni&ocute;n Europea" title="Uni&ocute;n Europea" >
+						</div>
+						<div>
+							<p>Fondo Europeo de Desarrollo Regional</p>
+						</div>
+					</div>
+				</div>
+				<div class="pie">
+					<div class="container">
+						<div class="copyright">
+							<span >&copy;Servicio Canario de Empleo, todos los derechos reservados</span>
+						</div>
+						<div class="menu-inferior">
+							<span><a href="https://www.gobiernodecanarias.org/principal/avisolegal.html" target="_blank" title="Aviso legal">Aviso legal</a></span>
+							<span><a href="/empleo/sce/principal/privacidad_y_cookies/privacidad_y_cookies_sce.html#" target="" title="Política de Privacidad y Cookies">Política de Privacidad y Cookies</a></span>
+							<span><a href="https://www.gobiernodecanarias.org/principal/sugerenciasyreclamaciones/" target="_blank" title="Sugerencias y Reclamaciones">Sugerencias y Reclamaciones</a></span>
+							</div>
+						<div style="clear: both"></div>
+					</div>
+				</div>
+			</div>
+
+	
+	
+</footer>	
+			
+
+
+<style>
+	.cookie-consent-modal {
+		height: 100vh;
+		width: 100vw;
+		background-color: rgba(0, 0, 0, 0.5);
+		position: fixed;
+		top: 0;
+		z-index: 999;
+		display: none;
+		align-items: flex-end;
+	
+	}
+	
+	.cookie-consent-modal.active {
+		display: flex;
+		justify-content: center;
+	}
+	
+	.cookie-consent-modal .content {
+		display: flex;
+		flex-direction: column;
+		position: relative;
+		background-color: #fff;
+		text-align: center;
+		padding: 5vw 3vw;
+		margin-right: 15em;
+		margin-left: 15em;
+		margin-bottom: 1em;
+		padding-bottom: 1em;
+		padding-top: 2.5em;
+	}
+	
+	.cookie-consent-modal h1 {
+		margin-top: 0;
+		text-align: left;
+		font-size: 20px;
+		position: relative;
+		display: inline-block;
+		margin-bottom: 2em;
+	}
+	
+	.cookie-consent-modal h1::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		bottom: -1em;
+		width: 100%;
+		height: 1px;
+		background-color: #ccc;
+	}
+	
+	.cookie-consent-modal p {
+		text-align: left;
+	}
+	
+	.cookie-consent-modal .btns {
+		display: flex;
+		justify-content: center;
+	}
+	
+	.cookie-consent-modal .btn {
+		margin: 1em;
+		background-color: #0A629D;
+		color: #fff;
+		border-radius: 0;
+	}
+	
+	.cookie-consent-modal .btn:hover {
+		color: #fff;
+	}
+	
+	.cookie-consent-modal .checks {
+		flex-direction: column;
+		align-items: flex-start;
+		display: none;
+	}
+	
+	.cookie-consent-modal .checks p {
+		margin-left: 16px
+	}
+	
+	.cookies_footer {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.cookies_footer>* {
+		margin: 1em;
+	}
+	
+	.cookie-consent-modal .config {
+		border: none;
+		background: none;
+		color: #0A629D;
+	}
+	.dark .cookie-consent-modal .content{
+		background-color: #272727;
+	}
+	.dark .cookie-consent-modal .config{
+		color: white;
+	}
+</style>
+
+
+<script>
+function ocultarAviso() {
+    document.querySelector(".cookie-consent-modal").classList.remove("active");
+}
+
+function seteaGoogle(gaAccs) {
+    var gtagScript = document.createElement("script");
+    gtagScript.async = true;
+    gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=`;
+    document.head.appendChild(gtagScript);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+
+    gaAccs.forEach(id => gtag("config", id, { anonymize_ip: true }));
+}
+
+function seteaMatomo(matomoId) {
+    var _paq = window._paq = window._paq || [];
+    _paq.push(["setCookieDomain", "*.www.gobiernodecanarias.org"]);
+    _paq.push(["trackPageView"]);
+    _paq.push(["enableLinkTracking"]);
+
+    (function () {
+        var u = "https://www.gobiernodecanarias.org/aplicaciones/analizadortraficoweb/";
+        _paq.push(["setTrackerUrl", u + "matomo.php"]);
+        _paq.push(["setSiteId", matomoId]);
+        var g = document.createElement("script"),
+            s = document.getElementsByTagName("script")[0];
+        g.async = true;
+        g.src = u + "matomo.js";
+        s.parentNode.insertBefore(g, s);
+    })();
+}
+
+function readCookie(name) {
+    let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+    return match ? match[2] : null;
+}
+</script>
+
+
+    <script>
+        seteaGoogle("UA-223682472-1".split(",").filter(id => id.trim() !== ""));
+    </script>
+
+
+
+    <script>
+        seteaMatomo("16");
+    </script>
+
+
+
+
+
+
+	<div class="cookie-consent-modal active">
+	  <div class="content">
+		<h1>INFORMACIÓN IMPORTANTE SOBRE COOKIES</h1>
+		<p> Este portal web utiliza cookies propias y de terceros para recopilar información que ayuda a optimizar su visita. </p>
+		<p> Las cookies no se utilizan para recoger información de carácter personal. </p>
+		<p> Usted puede permitir su uso o rechazarlo, también puede cambiar su configuración siempre que lo desee. </p>
+		<p> Dispone de más información en nuestra <b>
+			<a href="/empleo/sce/principal/privacidad_y_cookies/" target="_blank">Política de Cookies</a></b>.</p>
+		<div class="btns">
+		  <button class="btn accept">Aceptar Cookies</button>
+		</div>
+		<div class="cookies_footer">
+		  <a href="https://www.gobiernodecanarias.org/principal/avisolegal/" target="_blank">Aviso legal</a>
+		  <button class="config"> Configuración de Cookie <i class="fas fa-chevron-down"></i>
+		  </button>
+		</div>
+		<div class="checks">
+		  <div>
+			<input type="checkbox" name="funcionales" id="checkbox_funcionales" value="value" disabled checked />
+			<label for="checkbox_funcionales">Cookies técnicas</label>
+		  </div>
+		  <p> Son imprescindibles y estrictamente necesarias para el correcto funcionamiento de la Web y la utilización de las diferentes opciones y servicios que ofrece. </p>
+		  <div>
+			<input type="checkbox" name="analiticas" id="checkbox_analiticas" checked/>
+			<label for="checkbox_analiticas">Cookies analíticas</label>
+		  </div>
+		  <p> Permiten el seguimiento y análisis del comportamiento del usuario durante la navegación </p>
+		</div>
+	  </div>
+	</div>
+
+	<script>
+		const cookieModal = document.querySelector(".cookie-consent-modal");
+		const acceptCookieBtn = document.querySelector(".btn.accept");
+		const cookiesAllowed = readCookie("cookies_allowed");
+		const analyticsAllowed = readCookie("cookies_analitycs_allowed");
+	
+		// Si existe la cookie "cookies_allowed" o "cookies_analitycs_allowed", ocultar el aviso de cookies
+		(cookiesAllowed || analyticsAllowed) && ocultarAviso();
+		// Si existe la cookie "cookies_analitycs_allowed", cargar los scripts de analítica (Google y Matomo)
+		//analyticsAllowed && (seteaGoogle(), seteaMatomo());
+
+
+		acceptCookieBtn.addEventListener("click", function () {
+			
+	      const expires = "expires=" + new Date(Date.now() + 365*24*60*60*1000).toUTCString() + ";path=/";
+			
+		  if (document.getElementById("checkbox_analiticas").checked) {
+		    document.cookie = "cookies_analitycs_allowed=true;" + expires + ";path=/";
+		  } else{
+			document.cookie = "cookies_allowed=true;" + expires;
+		  }
+		  
+		  ocultarAviso();
+		  location.reload(true);
+		});
+	
+		document.querySelector(".config").addEventListener("click", function () {
+		  this.classList.toggle("abierto");
+		  var checks = document.querySelector(".checks");
+		  checks.style.display = checks.style.display === "flex" ? "none" : "flex";
+	
+		  var icon = this.querySelector("i");
+	
+		  icon.classList.toggle("fa-chevron-up");
+		  icon.classList.toggle("fa-chevron-down");
+		});
+	
+	</script>
+
+
+
+		</div>
+		
+		
+	</body>
+	<script>
+		function toggleLanguages() {
+		  var languageButtons = document.getElementById("language-buttons");
+		  var currentLang = document.getElementById("current-lang");
+		  var isHidden = languageButtons.style.display !== "flex";
+		  
+		  languageButtons.style.display = isHidden ? "flex" : "none";
+		  currentLang.style.display = isHidden ? "none" : "inline";
+		}
+
+		function changeLanguage(lang) {
+		  const currentPath = window.location.pathname;
+		  const newPath = currentPath.replace(
+		    /\/(es|en|fr|de|it|ru)\//,
+		    "/" + lang + "/"
+		  );
+		  window.location.href = window.location.origin + newPath;
+		}
+		$( document ).ready(function() {
+			$("#centercontainer").removeClass("container"); 
+		});
+  </script>
+</html>
+
+	
+	

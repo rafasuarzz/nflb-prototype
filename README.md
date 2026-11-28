@@ -9,7 +9,8 @@ sustituye a la trabajadora social. Prototipo para la candidatura a Cities Delive
 
 | Qué hace | Cómo |
 |---|---|
-| Informa de qué ayudas *podrías consultar* | Respuestas ancladas a 6 fuentes oficiales, con la fuente citada |
+| Informa de qué ayudas *podrías consultar* | Respuestas ancladas a 15 fuentes oficiales, con la fuente citada |
+| Explica dónde y cómo conseguir cada papel | Fichas oficiales de cada organismo: por internet, teléfono o en persona, con o sin Cl@ve |
 | Prepara un resumen de 1 página para la cita | `/resumen` → ficha → confirmación → PDF |
 | Convierte la foto de un requerimiento en tareas | Foto → lista de papeles → fecha límite estimada → recordatorios |
 
@@ -51,8 +52,8 @@ La evaluación de `eval/report.md` se hizo en español.
 **Pruebas y evaluación**
 
 ```powershell
-uv run pytest -m "not integration"        # 96 pruebas unitarias, sin red
-uv run pytest                             # + integración (E5 real y cadena de voz): 98 en total
+uv run pytest -m "not integration"        # 101 pruebas unitarias, sin red
+uv run pytest                             # + integración (E5 real y cadena de voz): 103 en total
 uv run python -m eval.run                 # evaluación completa → eval/report.md (~5 min, usa la API)
 uv run python -m eval.wer                 # WER sobre las notas de voz de eval/audio/
 uv run ruff check src tests eval scripts
@@ -83,7 +84,7 @@ core/guardrails.py  frases prohibidas (también en negativo), citas válidas, da
 - **LLM desacoplado:** interfaz `LLMProvider` (`llm/base.py`) con `AnthropicProvider` y un
   esqueleto `OpenAIProvider`. El núcleo no importa ningún SDK.
 - **Base de conocimiento:** `kb/manifest.yaml` → `scripts/ingest.py` trocea **por artículo o
-  sección** (383 fragmentos), calcula embeddings locales y carga la BD. Es idempotente.
+  sección** (425 fragmentos), calcula embeddings locales y carga la BD. Es idempotente.
 - **Almacenamiento:** SQLite (`var/nflb.db`). La especificación pide PostgreSQL + pgvector;
   Docker no estaba disponible, así que se implementó la misma interfaz `VectorStore` sobre
   SQLite. `docker-compose.yml` queda preparado para el piloto.
@@ -111,7 +112,9 @@ core/guardrails.py  frases prohibidas (también en negativo), citas válidas, da
 
 ## 4. Fuentes y flujo de validación
 
-`kb/manifest.yaml` recoge las 6 fuentes oficiales con su URL y su fecha:
+`kb/manifest.yaml` recoge las 15 fuentes oficiales con su URL y su fecha.
+
+**Ayudas (6):**
 
 - Ordenanza de prestaciones económicas de Telde (BOP Las Palmas n.º 105, 31/08/2020).
 - Web de prestaciones municipales de Telde.
@@ -119,6 +122,25 @@ core/guardrails.py  frases prohibidas (también en negativo), citas válidas, da
 - IMV en lectura fácil (Ministerio de Inclusión).
 - Ley 5/2022 de la Renta Canaria de Ciudadanía (consolidada).
 - Trámite 7441 de la sede del Gobierno de Canarias.
+
+**Dónde conseguir los papeles (9),** cada una del organismo que emite el documento:
+
+| Papel | Fuente |
+|---|---|
+| Certificado y volante de empadronamiento | telde.es: trámites presenciales de Estadística y contacto de la Oficina de Atención a la Ciudadanía (2 páginas) |
+| Informe de vida laboral | Import@ss (Seguridad Social) |
+| Certificado de prestaciones o pensiones | Revista de la Seguridad Social (certificado integral de prestaciones) |
+| Certificado de paro o prestaciones por desempleo | Sede electrónica del SEPE |
+| Certificado de la renta (IRPF) | Sede de la Agencia Tributaria |
+| Certificado de nacimiento, matrimonio o defunción | Preguntas frecuentes de la sede del Ministerio de Justicia |
+| Inscripción como demandante de empleo | Servicio Canario de Empleo |
+| Registrarse en Cl@ve | administracion.gob.es, en lectura fácil |
+
+Los teléfonos, direcciones y correos de organismos públicos que salen en las fuentes se
+muestran tal cual. Los de la persona se siguen ocultando.
+
+En la lista de tareas de una carta, cada papel lleva sus instrucciones y su fuente. Si no hay
+ficha para un papel, pone «Pregunta en tu Unidad de Trabajo Social cómo conseguirlo».
 
 Cada fragmento lleva `validado_por_servicios_sociales: false`. **Flujo para el piloto:**
 
@@ -133,7 +155,9 @@ trabajadora social". **No usa el conocimiento general del modelo.**
 
 Pendientes conocidos:
 
-- Ficha oficial del certificado de empadronamiento en Telde (no encontrada).
+- Empadronamiento en Telde: la web no dice si se puede pedir por internet ni si hace falta
+  cita (la sede electrónica exige identificarse para verlo).
+- Libro de familia: no hay ficha oficial estática (desde 2021 no se expiden nuevos).
 - Fiestas locales de Telde y la insular de Gran Canaria (vacías).
 - Verificación de los festivos nacionales y autonómicos.
 - Verificación del 016, el 024 y el teléfono de Servicios Sociales de Telde.

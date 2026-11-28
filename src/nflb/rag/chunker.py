@@ -353,7 +353,7 @@ def chunk_source(
                         "ambito": src["ambito"],
                         "url": src["url"],
                         "fecha_documento": src.get("fecha_documento"),
-                        "fecha_descarga": fecha_descarga,
+                        "fecha_descarga": src.get("fecha_descarga") or fecha_descarga,
                         "validado_por_servicios_sociales": bool(
                             src.get("validado_por_servicios_sociales", False)
                         ),

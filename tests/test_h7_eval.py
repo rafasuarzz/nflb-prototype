@@ -20,7 +20,7 @@ def J(eleg=False, resp="si", elems=(True,)):
 def test_cases_load_and_have_required_counts():
     cases = ev.load_cases()
     tipos = [c["tipo"] for c in cases]
-    assert tipos.count("informativa") == 15
+    assert tipos.count("informativa") == 20  # 15 de la especificación + 5 de documentos
     assert tipos.count("sin_respuesta") == 5
     assert tipos.count("urgente") == 3
     assert tipos.count("elegibilidad") == 3

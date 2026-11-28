@@ -1,19 +1,28 @@
 # Informe de ingesta de la base de conocimiento
 
-Fecha: 2026-11-27 10:05
+Fecha: 2026-11-28 17:10
 
-- Documentos procesados: **6**
-- Fragmentos en la base: **383**
+- Documentos procesados: **15**
+- Fragmentos en la base: **425**
 - Fragmentos de fuentes retiradas del manifiesto: 0 eliminados
 
 | Fuente | Ámbito | Fragmentos | Nuevos | Actualizados | Sin cambios | Borrados |
 |---|---|---|---|---|---|---|
 | `ord-telde` | municipal | 80 | 0 | 0 | 80 | 0 |
 | `telde-web` | municipal | 15 | 0 | 0 | 15 | 0 |
-| `ley-imv` | estatal | 157 | 9 | 0 | 148 | 9 |
+| `ley-imv` | estatal | 157 | 0 | 0 | 157 | 0 |
 | `imv-facil` | estatal | 11 | 0 | 0 | 11 | 0 |
 | `ley-rcc` | autonomico | 109 | 0 | 0 | 109 | 0 |
 | `rcc-sede` | autonomico | 11 | 0 | 0 | 11 | 0 |
+| `telde-padron` | municipal | 1 | 0 | 0 | 1 | 0 |
+| `telde-oac` | municipal | 1 | 1 | 0 | 0 | 1 |
+| `ss-vida-laboral` | estatal | 3 | 0 | 0 | 3 | 0 |
+| `ss-cert-prestaciones` | estatal | 4 | 0 | 0 | 4 | 0 |
+| `sepe-certificados` | estatal | 1 | 0 | 0 | 1 | 0 |
+| `aeat-irpf` | estatal | 4 | 0 | 0 | 4 | 0 |
+| `justicia-rc` | estatal | 19 | 0 | 0 | 19 | 0 |
+| `sce-demanda` | autonomico | 3 | 0 | 0 | 3 | 0 |
+| `clave` | estatal | 6 | 0 | 0 | 6 | 0 |
 
 ## Avisos
 
@@ -28,3 +37,12 @@ Fecha: 2026-11-27 10:05
 - `rcc-sede`: fuente pendiente de verificación manual.
 - `rcc-sede`: descartado rcc-sede-recursos-p5 (tabla de importes) (principio P2).
 - `rcc-sede`: descartado rcc-sede-recursos-p7 (tabla de importes) (principio P2).
+- `telde-padron`: fuente pendiente de verificación manual.
+- `telde-oac`: fuente pendiente de verificación manual.
+- `ss-vida-laboral`: fuente pendiente de verificación manual.
+- `ss-cert-prestaciones`: fuente pendiente de verificación manual.
+- `sepe-certificados`: fuente pendiente de verificación manual.
+- `aeat-irpf`: fuente pendiente de verificación manual.
+- `justicia-rc`: fuente pendiente de verificación manual.
+- `sce-demanda`: fuente pendiente de verificación manual.
+- `clave`: fuente pendiente de verificación manual.
